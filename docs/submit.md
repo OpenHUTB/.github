@@ -92,7 +92,7 @@ cd .github
 
 1. 下载 MkDocs（在命令行中运行以下命令下载）：
    ```bash
-   pip install mkdocs mkdocs-material mkdocs-mermaid2-plugin
+   pip install -r requirements.txt
    ```
 
 2. 在终端 `cd` 到你的 `.github` 文件夹路径下（例如：`cd 你的路径/.github`），然后运行预览指令：
