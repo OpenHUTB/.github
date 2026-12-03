@@ -25,6 +25,13 @@ ffmpeg -i "record.mp4" -i "Descanso_pecy.ogg" -map 0:v -map 1:a -c:v copy -c:a a
 -b:a 192k：指定音频码率为 192kbps。这是一个兼顾音质与文件大小的常用值，转码有损格式时，用稍高的码率有助于保留音质。
 
 
+### Gif 动图压缩
+
+大于等于 5M 的动图上传到公众号草稿会失败，可以将其压缩到 4.9 M：
+```
+ffmpeg -i input.gif -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -pix_fmt yuv420p -r 15 -b:v 2M -movflags +faststart -fs 4.9M output.gif
+```
+
 ### 其他
 
 
