@@ -167,6 +167,10 @@ ffmpeg -i <span class="s2">"record.mp4"</span> -i <span class="s2">"Descanso_pec
 <p>-c:v copy：视频流保持不变，直接复制。</p>
 <p>-c:a aac：将 OGG 的音频重新编码为 AAC。这是 MP4 兼容性最好的音频格式。</p>
 <p>-b:a 192k：指定音频码率为 192kbps。这是一个兼顾音质与文件大小的常用值，转码有损格式时，用稍高的码率有助于保留音质。</p>
+<h3 id="gif-动图压缩">Gif 动图压缩</h3>
+<p>大于等于 5M 的动图上传到公众号草稿会失败，可以将其压缩到 4.9 M：
+</p><div class="highlight"><pre><span></span><code>ffmpeg -i input.gif -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -pix_fmt yuv420p -r 15 -b:v 2M -movflags +faststart -fs 4.9M output.gif
+</code></pre></div>
 <h3 id="其他">其他</h3>
 <p><strong>1.</strong><a href="https://youtube.iiilab.com/">下载Youtube视频和音频</a> 。</p>
 <p>（可选）将高清的webm文件转成mp4文件。
@@ -191,7 +195,7 @@ ffmpeg -i <span class="s2">"output.mp4"</span> -vf subtitles=<span class="s2">"e
 </code></pre></div>
 <hr/>
 <blockquote>
-<p>本页最近一次修改：2026-11-26 · donghaiwang · 提交 <a href="https://github.com/OpenHUTB/.github/commit/4ebc4a7"><code>4ebc4a7</code></a></p>
+<p>本页最近一次修改：2026-12-03 · Haidong Wang · 提交 <a href="https://github.com/OpenHUTB/.github/commit/69f4369"><code>69f4369</code></a></p>
 </blockquote></div>
 </div>
 </div><footer>
