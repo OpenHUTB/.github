@@ -50,7 +50,7 @@ flowchart LR
     style K fill:#fff3e0
 ```
 
-**1.** [注册](https://openhutb.github.io/.github/dev/sign_up/) 并登录 GitHub 账号，在 [想要修改的开源孪创仓库](https://github.com/OpenHUTB/hutb) 页面右上角点击`Fork`，然后点击`Create a new fork`，**创建分叉**到个人仓库。
+**1.** [注册](https://openhutb.github.io/.github/contribute/dev/sign_up/) 并登录 GitHub 账号，在 [想要修改的开源孪创仓库](https://github.com/OpenHUTB/hutb) 页面右上角点击`Fork`，然后点击`Create a new fork`，**创建分叉**到个人仓库。
 
 <img src="https://firstcontributions.github.io/assets/Readme/fork.png" width="310">
 
@@ -220,7 +220,7 @@ git pull origin pull/ID/head
 
 ## 其他
 
-1. 如果提交 Pull Request 时出现冲突，则参考 [使用 TortoiseGit 解决冲突](https://github.com/OpenHUTB/.github/blob/master/docs/resolve_conflict.md) 或 [在 GitHub 上解决合并冲突](https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github) 。
+1. 如果提交 Pull Request 时出现冲突，则参考 [使用 TortoiseGit 解决冲突](https://github.com/OpenHUTB/.github/blob/master/docs/contribute/resolve_conflict.md) 或 [在 GitHub 上解决合并冲突](https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github) 。
 
 2. 同步子模块
 ```
@@ -240,9 +240,9 @@ git submodule update --remote
 
 - 使用其他工具的教程
 
-| <a href="https://git-scm.com/download/win"><img alt="Git" src="https://cdn.icon-icons.com/icons2/2699/PNG/512/git_scm_logo_icon_170096.png" width="100"></a> | <a href="https://visualstudio.microsoft.com/zh-hans/vs/getting-started/"><img alt="Visual Studio 2017" src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Visual_Studio_2017_Logo.svg" width="100"></a> |  <a href="https://visualstudio.microsoft.com/zh-hans/vs/"><img alt="VS Code" src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Visual_Studio_Code_1.35_icon.png" width=100></a> |  <a href="https://github.com/OpenHUTB/.github/blob/master/docs/pycharm-tutorial.md"><img alt="IntelliJ IDEA" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/PyCharm_Icon.svg" width=100></a> |
+| <a href="https://git-scm.com/download/win"><img alt="Git" src="https://cdn.icon-icons.com/icons2/2699/PNG/512/git_scm_logo_icon_170096.png" width="100"></a> | <a href="https://visualstudio.microsoft.com/zh-hans/vs/getting-started/"><img alt="Visual Studio 2017" src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Visual_Studio_2017_Logo.svg" width="100"></a> |  <a href="https://visualstudio.microsoft.com/zh-hans/vs/"><img alt="VS Code" src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Visual_Studio_Code_1.35_icon.png" width=100></a> |  <a href="https://github.com/OpenHUTB/.github/blob/master/docs/contribute/pycharm-tutorial.md"><img alt="IntelliJ IDEA" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/PyCharm_Icon.svg" width=100></a> |
 | :---: | :---: | :---: | :---: |
-| [First Contributions流程](https://github.com/firstcontributions/first-contributions/blob/main/docs/cli-tool-tutorials/translations/Chinese/git-bash-windows-tutorial.zh-cn.md) | [Visual Studio 2022简单入门教程](https://visualstudio.microsoft.com/zh-hans/vs/getting-started/) |  [Visual Studio Code下载网址](https://visualstudio.microsoft.com/zh-hans/vs/) | [Pycharm学习教程](https://github.com/OpenHUTB/.github/blob/master/docs/pycharm-tutorial.md) |
+| [First Contributions流程](https://github.com/firstcontributions/first-contributions/blob/main/docs/cli-tool-tutorials/translations/Chinese/git-bash-windows-tutorial.zh-cn.md) | [Visual Studio 2022简单入门教程](https://visualstudio.microsoft.com/zh-hans/vs/getting-started/) |  [Visual Studio Code下载网址](https://visualstudio.microsoft.com/zh-hans/vs/) | [Pycharm学习教程](https://github.com/OpenHUTB/.github/blob/master/docs/contribute/pycharm-tutorial.md) |
 
 
 ## 问题

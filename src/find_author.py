@@ -3,12 +3,12 @@ find_author.py
 给定仓库里的文档页面，列出它的提交历史（作者、时间、提交说明），并打印可直接在浏览器打开的
 GitHub History / Blame 链接。
 
-对应 docs/adv/find_author.md 里「点 History 看是谁改的」那套手动步骤：这个脚本把同样的信息
+对应 docs/community/find_author.md 里「点 History 看是谁改的」那套手动步骤：这个脚本把同样的信息
 一次性打印出来，省得在网页上层层点击。
 
 用法：
-    python src/find_author.py docs/adv/find_author.md
-    python src/find_author.py /adv/find_author/ --limit 10
+    python src/find_author.py docs/community/find_author.md
+    python src/find_author.py /community/find_author/ --limit 10
     python src/find_author.py docs/simulator.md --json
 """
 
@@ -28,8 +28,8 @@ def resolve_page_path(argument, repo_root):
     """把命令行参数解析成实际存在的文档文件路径，找不到时返回 None。
 
     支持三种写法：
-    - 仓库相对路径：`docs/adv/find_author.md`
-    - 站点路径：`/adv/find_author/`（自动补 `docs/`，目录时补 `index.md`）
+    - 仓库相对路径：`docs/community/find_author.md`
+    - 站点路径：`/community/find_author/`（自动补 `docs/`，目录时补 `index.md`）
     - 省略扩展名：`docs/simulator`
     """
     if not argument:
@@ -195,7 +195,7 @@ def format_report(page_path, commits, authors, urls):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="查看某个文档页面的提交历史与作者")
-    parser.add_argument("page", help="页面路径，例如 docs/adv/find_author.md 或 /adv/find_author/")
+    parser.add_argument("page", help="页面路径，例如 docs/community/find_author.md 或 /community/find_author/")
     parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="显示最近多少次提交")
     parser.add_argument("--repo-root", default=str(Path(__file__).resolve().parents[1]),
                         help="仓库根目录，默认为脚本的上一级目录")

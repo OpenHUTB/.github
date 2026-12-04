@@ -2,7 +2,7 @@ title: 主页
 
 # [OpenHUTB 社区](https://github.com/OpenHUTB)
 
-欢迎使用开源孪创（Open source Humanoid-vehicle Twin Build, OpenHUTB），该社区提供一款加速**人**和**载具**代理开发的影视级模拟器，其中人包括人形机器人（Humanoid）和仿生人（Android），载具包括[地面载具](https://openhutb.github.io/doc/vehicle/)、[空域载具](https://openhutb.github.io/air_doc/)、[水域载具](https://openhutb.github.io/mujoco_plugin/underwater/)，社区本身采用[分布式架构](./org/architecture.md)。
+欢迎使用开源孪创（Open source Humanoid-vehicle Twin Build, OpenHUTB），该社区提供一款加速**人**和**载具**代理开发的影视级模拟器，其中人包括人形机器人（Humanoid）和仿生人（Android），载具包括[地面载具](https://openhutb.github.io/doc/vehicle/)、[空域载具](https://openhutb.github.io/air_doc/)、[水域载具](https://openhutb.github.io/mujoco_plugin/underwater/)，社区本身采用[分布式架构](./community/architecture.md)。
 
 - [1.简介](#list)
 - [2.开发配置](#dev)
@@ -16,7 +16,7 @@ OpenHUTB 倡导开源协作精神，提供完备的学习资源。参与者可�
 
 - [OpenHUTB 模拟器简介](./simulator.md)
 
-- 第一次参与开源项目请参考 **[贡献指南](https://openhutb.github.io/.github/CONTRIBUTING/)** 、非代码开发人员请参考[基于浏览器的贡献指南](./codespace.md)，提交前先看 [贡献小贴士](https://github.com/OpenHUTB/.github/blob/master/contribute-tips.md)：拆成小改动、一个 PR 只改一个主题、别夹带无关文件。
+- 第一次参与开源项目请参考 **[贡献指南](https://openhutb.github.io/.github/CONTRIBUTING/)** 、非代码开发人员请参考[基于浏览器的贡献指南](./contribute/codespace.md)，提交前先看 [贡献小贴士](https://github.com/OpenHUTB/.github/blob/master/contribute-tips.md)：拆成小改动、一个 PR 只改一个主题、别夹带无关文件。
 
 
 
@@ -24,37 +24,37 @@ OpenHUTB 倡导开源协作精神，提供完备的学习资源。参与者可�
 
 - 记住，自始至终，你可以利用 [Markdown](https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) 撰写文档，减少沟通的认知障碍。
 
-- [使用工具列表](./tools.md)。
+- [使用工具列表](./tools/tools.md)。
 
-- 需要制作项目演示或功能讲解视频，参考 [视频制作流程](./video_editing.md)：从写脚本、录屏、剪接到导出成片的通用步骤。
+- 需要制作项目演示或功能讲解视频，参考 [视频制作流程](./contribute/video_editing.md)：从写脚本、录屏、剪接到导出成片的通用步骤。
 
-- 撰写论文请参考[互联网上的论文写作技巧](./paper_tips.md)
+- 撰写论文请参考[互联网上的论文写作技巧](./paper/paper_tips.md)
 
 
 ## 2. 开发配置 <span id='dev'></span>
 
-- [搭建自定义开发环境](env_conf.md)
+- [搭建自定义开发环境](env/env_conf.md)
 
-- [合并提交](dev/merge_commit.md)
+- [合并提交](contribute/dev/merge_commit.md)
 
-- [免费开源远程办公解决方案：rustdesk+tailscale](rustdesk_tailscale.md)
+- [免费开源远程办公解决方案：rustdesk+tailscale](remote/rustdesk_tailscale.md)
 
-- [给 Ubuntu 虚拟机硬盘扩容](./dev/vm_disk.md)
+- [给 Ubuntu 虚拟机硬盘扩容](./contribute/dev/vm_disk.md)
 
-- [在 VS Code 中提交和推送修改](./dev/vscode_push.md)
+- [在 VS Code 中提交和推送修改](./contribute/dev/vscode_push.md)
 
-- [使用 TortoiseGit 解决合并冲突](./resolve_conflict.md)
+- [使用 TortoiseGit 解决合并冲突](./contribute/resolve_conflict.md)
 
-- [PyCharm 使用教程](./pycharm-tutorial.md)
+- [PyCharm 使用教程](./contribute/pycharm-tutorial.md)
 
 
 ## 3. 问题 <span id="questions"></span>
 
-- 如果参与过程中遇到任何问题，请参考 [提问技巧](./ask_question.md) 和 [注意事项](note.md) 或在对应项目的 [Issues页面](https://github.com/OpenHUTB/hutb/issues) 提出问题。
+- 如果参与过程中遇到任何问题，请参考 [提问技巧](./community/ask_question.md) 和 [注意事项](contribute/note.md) 或在对应项目的 [Issues页面](https://github.com/OpenHUTB/hutb/issues) 提出问题。
 
 - 如要加入组织、添加项目、获得更高权限等需要请把github用户名发送到邮箱 [open@hutb.edu.cn](mailto:open@hutb.edu.cn) 。
 
-- 网络不稳定的时候可以参考 [github 加速方案](./internet.md)。
+- 网络不稳定的时候可以参考 [github 加速方案](./tools/internet.md)。
 
 
 ## 4. 社区  <span id="propaganda"></span>
@@ -63,7 +63,7 @@ OpenHUTB 倡导开源协作精神，提供完备的学习资源。参与者可�
 
 - [社区每个仓库的月度变化统计情况](https://github.com/OpenHUTB/.github/tree/master/reports)
 
-- [Markdown 一键发到各个社交平台](./markdown2anything.md)
+- [Markdown 一键发到各个社交平台](./tools/markdown2anything.md)
 
 
 OpenHUTB 的其他非主要平台包括：
@@ -87,7 +87,7 @@ OpenHUTB 的其他非主要平台包括：
 备注：开源孪创社区不搭建自己独立的平台的原因有很多，比如独立平台可能生成的“信息孤岛”造成分裂、维护成本高、“去中心化”理念与降低用户门槛、风险规避与可持续性，同时不会因为其中一些依附平台的限制而影响社区的发展，使社区专注于核心使命。
 
 - 参与过程中如果遇到问题，建议按以下步骤解决：
-  1. 先阅读 [提问技巧](./ask_question.md)，学习如何高效描述问题。
-  2. 了解 [注意事项](./note.md)，避免常见误区。
+  1. 先阅读 [提问技巧](./community/ask_question.md)，学习如何高效描述问题。
+  2. 了解 [注意事项](./contribute/note.md)，避免常见误区。
   3. 如果问题仍未解决，请前往对应项目的 [Issues 页面](https://github.com/OpenHUTB/hutb/issues) 提交新问题。
 

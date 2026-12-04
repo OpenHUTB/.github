@@ -676,8 +676,8 @@ Jeff Bigler 的观察总结和这个相关也值得一读 (**[tact filters](http
 
 本仓库自己的入门文档：
 
-* [环境配置](env_conf.md)
-* [常用工具](tools.md)
+* [环境配置](../env/env_conf.md)
+* [常用工具](../tools/tools.md)
 * [参与贡献的流程](https://github.com/OpenHUTB/.github/blob/master/CONTRIBUTING.md)
 
 ## 鸣谢

@@ -2,7 +2,7 @@
 
 社区的项目演示、功能讲解、教学片段，都可以按这套流程制作。流程本身与软件无关：换成别的剪辑工具，阶段顺序和每一步的检查点不变。文中以 **OBS Studio + 剪映专业版** 为例，给出可以直接照抄的参数；用其他工具时，按阶段找对应功能即可。
 
-[![通用视频制作流程](img/video/pipeline.png)](img/video/pipeline.png)
+[![通用视频制作流程](../img/video/pipeline.png)](../img/video/pipeline.png)
 
 > 文中示意图都可以点击查看大图。
 
@@ -39,7 +39,7 @@
 
 ### 3.1 选对画面采集方式
 
-[![三种画面采集方式](img/video/obs_capture.png)](img/video/obs_capture.png)
+[![三种画面采集方式](../img/video/obs_capture.png)](../img/video/obs_capture.png)
 
 在 OBS 的「来源」面板点 `+` 添加：
 
@@ -53,7 +53,7 @@
 
 「设置 → 输出 → 录像」：格式选 `mkv`（崩溃不丢文件，录完用「文件 → 重新封装录像」转 mp4），编码器用硬件编码（NVENC / QSV / AMF），码率控制 `CQP 20~23`，分辨率与屏幕一致，帧率 30 fps。
 
-[![双音轨录制与分轨](img/video/obs_tracks.png)](img/video/obs_tracks.png)
+[![双音轨录制与分轨](../img/video/obs_tracks.png)](../img/video/obs_tracks.png)
 
 「设置 → 音频」把采样率统一为 `48 kHz`；在混音器点齿轮打开「高级音频属性」，把桌面音频勾到轨道 1、麦克风勾到轨道 2。分开录，后期才能单独降噪、单独调音量、单独换配乐。
 
@@ -66,7 +66,7 @@
 
 ### 3.4 目录与命名
 
-[![素材与工程目录](img/video/project_layout.png)](img/video/project_layout.png)
+[![素材与工程目录](../img/video/project_layout.png)](../img/video/project_layout.png)
 
 一个视频一个文件夹，编号前缀就是制作顺序：
 
@@ -94,7 +94,7 @@
 4. **统一音量。** 选中音频，把整体音量压到 -6 dB 左右，再逐段微调。
 5. **粗剪完成先完整看一遍。** 只看逻辑是否通顺，不管画面好不好看。
 
-[![时间线分层](img/video/timeline_layers.png)](img/video/timeline_layers.png)
+[![时间线分层](../img/video/timeline_layers.png)](../img/video/timeline_layers.png)
 
 > 电脑卡顿：在全局设置里打开「代理模式」，剪辑时用低清代理，导出仍然使用原片。
 
@@ -102,7 +102,7 @@
 
 ### 5.1 选一种上字幕的方式
 
-[![三种上字幕方式的区别](img/video/subtitle_methods.png)](img/video/subtitle_methods.png)
+[![三种上字幕方式的区别](../img/video/subtitle_methods.png)](../img/video/subtitle_methods.png)
 
 | 你的情况 | 推荐方式 | 代价 |
 |---|---|---|
@@ -123,7 +123,7 @@
 
 ### 5.3 按波形对齐
 
-[![按波形对齐字幕](img/video/subtitle_align.png)](img/video/subtitle_align.png)
+[![按波形对齐字幕](../img/video/subtitle_align.png)](../img/video/subtitle_align.png)
 
 1. 时间线放大到最大，让波形清楚可见。
 2. 字幕条的首尾拖到波形的起止点，不要跨进静默段。
@@ -144,7 +144,7 @@
 
 字幕和画面各做各的，一定会错位。原则是**先定节奏，再补内容**，不要一边做动画一边改稿。
 
-[![PPT 动画与字幕的节奏关系](img/video/ppt_timing.png)](img/video/ppt_timing.png)
+[![PPT 动画与字幕的节奏关系](../img/video/ppt_timing.png)](../img/video/ppt_timing.png)
 
 ### 6.1 在 PPT 里固定节奏
 
@@ -182,7 +182,7 @@
 
 ## 7. 阶段六：审核与导出
 
-[![导出参数怎么选](img/video/export.png)](img/video/export.png)
+[![导出参数怎么选](../img/video/export.png)](../img/video/export.png)
 
 ### 7.1 三遍审核
 

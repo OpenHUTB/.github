@@ -12,7 +12,7 @@
 | hutb Windows CI/CD<br>`build_self_hosted.yml` | PR / 手动 | 自托管 Windows | `Build.bat` → `RunUAT.bat` |
 | Engine C++ documentation<br>`doxygen.yml` | push | GitHub 托管 Ubuntu | Doxygen 生成并发布到 gh-pages |
 
-[![Engine CI/CD 全流程](img/engine_ci/flow.png)](img/engine_ci/flow.png)
+[![Engine CI/CD 全流程](../img/engine_ci/flow.png)](../img/engine_ci/flow.png)
 
 ## 2. 准备一台自托管机器
 

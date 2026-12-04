@@ -68,46 +68,48 @@ nav:
 - 首页: 'index.md'
 - 模拟器简介: 'simulator.md'
 - 贡献指南: 'CONTRIBUTING.md'
+
+- 贡献相关:
+    - 文档修改指南: 'contribute/submit.md'
+    - 基于浏览器的贡献指南: 'contribute/codespace.md'
+    - 注册 Github 账号: 'contribute/dev/sign_up.md'
+    - 使用 VScode 推送代码: 'contribute/dev/vscode_push.md'
+    - PyCharm 教程: 'contribute/pycharm-tutorial.md'
+    - 使用 TortoiseGit 解决冲突: 'contribute/resolve_conflict.md'
+    - 合并提交: 'contribute/dev/merge_commit.md'
+    - 给 Ubuntu 虚拟机硬盘扩容: 'contribute/dev/vm_disk.md'
+    - 注意事项: 'contribute/note.md'
+    - 视频制作流程: 'contribute/video_editing.md'
+    - Engine CI/CD 配置与复现: 'contribute/engine_cicd.md'
+    - 社区行为准则: 'community/code-of-conduct.md'
+    - 查找文档作者与源码: 'community/find_author.md'
+
+- 开发环境:
+    - 搭建自定义开发环境: 'env/env_conf.md'
+    - wsl 安装与配置和卸载: 'env/wsl.md'
+
+- 远程办公: 'remote/rustdesk_tailscale.md'
+
+- 工具与资源:
+    - 开源工具列表: 'tools/tools.md'
+    - 三维建模软件 Blender 介绍: 'tools/blender.md'
+    - Markdown 一键发布到社交平台: 'tools/markdown2anything.md'
+    - Java 版 Minecraft 回退旧版本指南: 'tools/Minecraft Java Edition Downgrade Guide.md'
+    - Filee 文件格式转换工具: 'tools/filee_official_guide.md'
+    - 视频制作: 'tools/video.md'
+    - 访问加速: 'tools/internet.md'
+    - Python 论文绘图脚本: 'src/python/README.md'
+
+- 学习与论文:
+    - 论文写作技巧: 'paper/paper_tips.md'
+    - "Latex文献引用编译办法": 'paper/bib_reference_guide.md'
+    - 本科毕业设计: 'paper/undergraduate.md'
+    - 论文成果：AVF-BEL 视听融合: 'paper/avf.md'
+
+- 社区组织形式: 'community/architecture.md'
+- 提问技巧: 'community/ask_question.md'
 - Git 教程: 'https://openhutb.github.io/git/?locale=zh_CN'
 - Markdown教程: 'https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax'
-- 论文写作技巧: 'paper_tips.md'
-
-- 搭建自定义开发环境: 'env_conf.md'
-
-- 远程办公: 'rustdesk_tailscale.md'
-
-- 提问技巧: 'ask_question.md'
-
-- 科学上网: 'https://openhutb.github.io/doc/build_carla/#internet'
-
-# 以下为补充收录的文档页面
-- 贡献相关:
-    - 社区行为准则: 'community/code-of-conduct.md'
-    - Engine CI/CD 配置与复现: 'engine_cicd.md'
-    - 基于浏览器的贡献指南: 'codespace.md'
-    - 注册 Github 账号: 'dev/sign_up.md'
-    - 使用 VScode 推送代码: 'dev/vscode_push.md'
-    - PyCharm 教程: 'pycharm-tutorial.md'
-    - 使用 TortoiseGit 解决冲突: 'resolve_conflict.md'
-    - 合并提交: 'dev/merge_commit.md'
-    - 给 Ubuntu 虚拟机硬盘扩容: 'dev/vm_disk.md'
-    - 注意事项: 'note.md'
-    - wsl 安装与配置和卸载: 'wsl.md'
-    - 文档修改指南: 'submit.md'
-    - 视频制作流程: 'video_editing.md'
-    - 查找文档作者与源码: 'adv/find_author.md'
-- 工具与资源:
-    - 开源工具列表: 'tools.md'
-    - 三维建模软件 Blender 介绍: 'blender.md'
-    - Markdown 一键发布到社交平台: 'markdown2anything.md'
-    - Java 版 Minecraft 回退旧版本指南: 'Minecraft Java Edition Downgrade Guide.md'
-    - Python 论文绘图脚本: 'src/python/README.md'
-    - Filee 文件格式转换工具: 'filee_official_guide.md'
-- 学习与论文:
-    - "Latex文献引用编译办法": 'bib_reference_guide.md'
-    - 本科毕业设计: 'undergraduate.md'
-    - 论文成果：AVF-BEL 视听融合: 'paper/avf.md'
-- 社区组织形式: 'org/architecture.md'
 
 
 

@@ -31,15 +31,15 @@
 上面的 History 步骤也可以交给仓库里的脚本，它会把「最近几次提交、作者、GitHub 链接」一次打印出来：
 
 ```bash
-python src/find_author.py docs/adv/find_author.md          # 仓库相对路径
-python src/find_author.py /adv/find_author/                # 站点路径也可以
-python src/find_author.py docs/adv/find_author.md --limit 10 --json   # 机器可读
+python src/find_author.py docs/community/find_author.md          # 仓库相对路径
+python src/find_author.py /community/find_author/                # 站点路径也可以
+python src/find_author.py docs/community/find_author.md --limit 10 --json   # 机器可读
 ```
 
 本仓库的实际输出：
 
 ```text
-文件: docs/adv/find_author.md
+文件: docs/community/find_author.md
 
 最近 3 次提交:
   9cb799a  2026-11-10  xy18574557330  docs: 修正寻找作者页面把文件路径写成“目录”的表述
@@ -48,8 +48,8 @@ python src/find_author.py docs/adv/find_author.md --limit 10 --json   # 机器�
 
 作者（按提交数）: xy18574557330 (1), DZ-djhy (1), donghaiwang (1)
 
-在浏览器中查看: https://github.com/OpenHUTB/.github/commits/master/docs/adv/find_author.md
-逐行看是谁改的: https://github.com/OpenHUTB/.github/blame/master/docs/adv/find_author.md
+在浏览器中查看: https://github.com/OpenHUTB/.github/commits/master/docs/community/find_author.md
+逐行看是谁改的: https://github.com/OpenHUTB/.github/blame/master/docs/community/find_author.md
 ```
 
 ## 寻找页面的源代码
