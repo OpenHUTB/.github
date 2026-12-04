@@ -2,13 +2,13 @@
 本指南介绍如何通过GitHub Codespaces（基于浏览器的在线开发环境）为OpenHUTB项目做贡献
 ## 1. Fork 仓库
 
-**[注册](https://openhutb.github.io/.github/dev/sign_up/) 并登录 GitHub 账号**，在 [想要修改的开源孪创仓库](https://github.com/OpenHUTB/hutb) 页面右上角点击`Fork`
+**[注册](https://openhutb.github.io/.github/contribute/dev/sign_up/) 并登录 GitHub 账号**，在 [想要修改的开源孪创仓库](https://github.com/OpenHUTB/hutb) 页面右上角点击`Fork`
 
-![](./img/codespace/fork.png)
+![](../img/codespace/fork.png)
 
 在弹出的页面点击`Create fork`，**创建分叉**到个人仓库。
 
-![](./img/codespace/create_fork.png)
+![](../img/codespace/create_fork.png)
 
 出现的页面即为社区仓库的拷贝。
 
@@ -16,23 +16,23 @@
 
 进入仓库的 `Actions` 标签页，在首次访问 Fork 仓库的 Actions 页面时，会弹出提示框，点击绿色按钮 **I understand my workflows, go ahead and enable them**，即可启用工作流。
 
-![](./img/codespace/actions.png)
+![](../img/codespace/actions.png)
 
 
 点击“Settings -> Actions -> General -> Workflow permissions -> read and write permissions” 启用项目的 Action 写入权限。
 
-![](./img/codespace/action_general.png)
+![](../img/codespace/action_general.png)
 
-![](./img/codespace/write_permission.png)
+![](../img/codespace/write_permission.png)
 
 ## 3. 修改项目
 
 点击“Code -> Create codespace on master”创建在线编辑器
-![](./img/codespace/create_codespace.png)
+![](../img/codespace/create_codespace.png)
 
 等待一会儿，就可以在浏览器中显示 VSCode 编辑器打开的项目，点击“信任文件并继续”
 
-![](./img/codespace/vscode.png)
+![](../img/codespace/vscode.png)
 
 在开始编辑前，建议先从 `master` 创建独立的特性分支，避免将本次修改直接提交到主分支。点击 VS Code 左下角的当前分支名，选择 **Create new branch...**，输入简短且能说明改动的分支名（例如 `docs/update-guide`），并确认状态栏已切换到新分支后再编辑文件。
 
@@ -42,7 +42,7 @@
 
 > 在左侧「资源管理器」点击目标文件，在中间编辑区域修改内容。点击编辑区右上角的 `\`Open Preview to the side\``，打开侧边预览查看修改效果。
 
-![](./img/codespace/edit.png)
+![](../img/codespace/edit.png)
 
 编辑完成后，按 `Ctrl+S` 保存文件，并通过预览检查内容和排版。保存只会更新当前 Codespace 中的文件，还需要按照下一步完成“提交”和“同步更改”，才能将修改上传到个人 GitHub 仓库。
 
@@ -76,37 +76,37 @@ python -m mkdocs serve --dev-addr 0.0.0.0:8000
 点击左侧分叉图标的“源代码管理”，弹出提交页面。
 点击更改的内容，确认中间的工作树对比中（左侧为修改之前的内容，右侧为修改之后的内容）的修改为想要修改的内容。再填写提交信息，点击“提交”。
 
-![](./img/codespace/commit.png)
+![](../img/codespace/commit.png)
 
 然后点击“同步更改”，将提交推送到个人仓库的当前特性分支（例如 `origin/docs/update-guide`）。这时左侧“图表”中多了一项刚才提交的内容。
 
 
 
-![](./img/codespace/commited.png)
+![](../img/codespace/commited.png)
 
 
 ## 5. 检查修改内容的正确性
 
 回到仓库页面，发现有内容领先于开源孪创社区分支（commits ahead of OpenHUTB/.github:master）
 
-![](./img/codespace/commits_ahead.png)
+![](../img/codespace/commits_ahead.png)
 
 提交并同步后，进入个人仓库的 Actions 页面，查看对应本次提交的运行记录。黄色表示任务尚未完成，绿色勾表示成功，红色叉表示失败。如果运行失败，点击该记录，进入失败的任务并展开报错步骤，根据日志中的具体错误排查。
 
-![](./img/codespace/workflow_runs.png)
+![](../img/codespace/workflow_runs.png)
 
 点击“Settings -> Pages -> Branch -> None -> gh-pages -> Save” 部署生成的 gh-pages 分支（网页文件），该步骤只需要执行一次
-![](./img/codespace/gh_pages.png)
+![](../img/codespace/gh_pages.png)
 
 点击“Actions”查看部署链接：
 
-![](./img/codespace/deployment.png)
+![](../img/codespace/deployment.png)
 
 点击部署的链接（后面部署该链接都不变）
 
-![](./img/codespace/deply_link.png)
+![](../img/codespace/deply_link.png)
 
-![](./img/codespace/pages.png)
+![](../img/codespace/pages.png)
 
 
 ## 6. 创建 Pull Request
@@ -119,15 +119,15 @@ python -m mkdocs serve --dev-addr 0.0.0.0:8000
 
 
 
-![](./img/codespace/open_PR.png)
+![](../img/codespace/open_PR.png)
 
 填写标题和详细描述信息，点击“Create pull request”
 
-![](./img/codespace/PR.png)
+![](../img/codespace/PR.png)
 
 将会跳转到社区仓库的 Pull Request 页面，等待其他人评论。如果其他人提出问题，则返回[第 3 步“修改项目”](#3-修改项目)继续在 VSCode 中编辑。如果没问题，则会通过并合并到主分支，随后就可以在社区的代码库和页面中看到修改的内容。
 
-![](./img/codespace/pages_display.png)
+![](../img/codespace/pages_display.png)
 
 如果 Pull Request 尚未合并且保持打开状态，收到审核意见后，应在创建该请求时使用的分支上继续修改，完成提交并同步。新的提交会自动追加到原 Pull Request，无需重复创建。同步后可在原请求的 Commits 中确认提交记录，并在 Files changed 中检查最终修改内容。
 

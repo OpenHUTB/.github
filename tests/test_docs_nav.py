@@ -234,12 +234,12 @@ class ResolveTargetTests(unittest.TestCase):
             "nav:\n"
             "- 首页: './index.md'\n"
             "- 论文: 'paper/avf.md#top'\n"
-            "- 无扩展名: 'tools'\n"
+            "- 无扩展名: 'simulator'\n"
             "plugins: []\n"
         )
         self.assertEqual(
             listed_docs_pages(text),
-            {"index.md", "paper/avf.md", "tools.md"},
+            {"index.md", "paper/avf.md", "simulator.md"},
         )
 
 

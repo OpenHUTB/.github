@@ -7,7 +7,7 @@
 如果 Ubuntu 虚拟机正在运行，请先关闭虚拟机。打开 `\`Edit virtual machine settings\``，选中 `\`Hard Disk (SCSI)\`` 条目，再点击 `\`Expand\`` 选项。接着设置最大磁盘大小（Maximum disk size），这里设置的是扩展到 150GB，如下图所示： 
 > 提示：扩容磁盘操作前，建议备份虚拟机或创建快照，防止数据丢失。
 
-![](../img/dev/expand_disk.png)
+![](../../img/dev/expand_disk.png)
 
 
 到这一步，扩展虚拟机硬盘容量还没有完成，虚拟机中的系统不会自动扩展新分配的硬盘空闲区。
@@ -28,7 +28,7 @@ df -h /
 
 启动虚拟机中 Ubuntu 系统，使用命令`df -h`查看目前文件系统挂载情况：
 
-![](../img/dev/disk_free.png)
+![](../../img/dev/disk_free.png)
 
 命令输出结果可知，根目录总共有 69G，目前已经使用了 59G，还剩下 6.4G。
 
@@ -52,25 +52,25 @@ df -h /
 
 下面以截图中的分区布局演示调整过程，先选中 `/dev/sda2`，右键选择“Resize/Move”，如下图所示。操作自己的虚拟机时，以前面核对的设备信息为准：
 
-![](../img/dev/gparted.png)
+![](../../img/dev/gparted.png)
 
 接着用鼠标拖动移动箭头来增加硬盘容量大小，在移动完成后，点击“调整大小（Resize/Move）”，如下图所示：
 
-![](../img/dev/resize.png)
+![](../../img/dev/resize.png)
 
 然后点击下图所示的绿色勾，接着会弹出一个警告框，我们点击“应用（Apply）”即可：
 
-![](../img/dev/apply.png)
+![](../../img/dev/apply.png)
 
 最后选择`/dev/sda5`做同样的操作（最后注意点击绿色勾应用修改），如图所示：
 
-![](../img/dev/sda.png)
+![](../../img/dev/sda.png)
 
-![](../img/dev/sda_2.png)
+![](../../img/dev/sda_2.png)
 
 接着 GParted 会自动进行分区大小的调整。扩容完成后，使用`df -h`查看：
 
-![](../img/dev/expanded.png)
+![](../../img/dev/expanded.png)
 
 从上图可知 /dev/sda5 的总大小变为 147G。至此，扩容 Ubuntu 虚拟机硬盘容量就已全部完成。
 

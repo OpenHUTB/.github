@@ -31,7 +31,7 @@
 
 所以你可能会疑惑为什么要考虑学习 [**Python**](https://www.edureka.co/blog/python-tutorial/) 对吗？
 
-![Python Application - PyCharm Tutorial - Edureka](img/python_application.png)
+![Python Application - PyCharm Tutorial - Edureka](../img/python_application.png)
 
 它的应用范围如此之广，我无法在一张图片中全部体现出来！
 
@@ -54,7 +54,7 @@
 2. 首次启动统一版会自动获得 **30 天 Pro 免费试用**。试用结束后，仍可免费使用核心功能，包括 Python 代码编辑、导航、重构、本地运行和调试，以及 Jupyter Notebook 支持；学习基础 Python 无需购买 Pro。见[统一版说明](https://www.jetbrains.com/help/pycharm/unified-pycharm.html)。
 3. 继续使用 Pro 功能需要有效授权。可以通过 **Help → Manage Subscriptions** 管理授权；符合条件的学生、教师也可查看官方免费授权计划。见[试用与授权说明](https://www.jetbrains.com/help/pycharm/register.html)。
 
-![Installing PyCharm - PyCharm Tutorial - Edureka](img/install_pycharm.png)
+![Installing PyCharm - PyCharm Tutorial - Edureka](../img/install_pycharm.png)
 
 上图展示的是旧版 Community / Professional 下载页面，当前安装请使用上述统一版入口。
 
@@ -163,7 +163,7 @@ PyCharm 允许开发人员连接各种机器并远程构建软件应用程序。
 
 让我们从创建一个新项目开始。一打开它，PyCharm 就用下面的图片向您打招呼:
 
-![Pycharm welcome screen - Pycharm tutorial - Edureka](img/welcome_pycharm.png)
+![Pycharm welcome screen - Pycharm tutorial - Edureka](../img/welcome_pycharm.png)
 
 在这里，在左边，你可以查看我最近参与的所有项目。但是如果这是你第一次使用 PyCharm，那么左边的列不会包含任何内容。
 
@@ -171,17 +171,17 @@ PyCharm 允许开发人员连接各种机器并远程构建软件应用程序。
 
 在当前版本的欢迎界面点击 **New Project**，或在主菜单选择 **File → New Project**。为基础 Python 练习创建 Pure Python 项目，选择项目目录，并使用 **Project venv** 创建独立环境，在 **Python version** 中选择已安装的 Python。详见[创建 Python 项目](https://www.jetbrains.com/help/pycharm/creating-empty-project.html)。
 
-![Pycharm project creation - Pycharm tutorial - Edureka](img/new_proj.png)
+![Pycharm project creation - Pycharm tutorial - Edureka](../img/new_proj.png)
 
 这张图片基本上帮助我们设置了 Python 解释器。但是，如果本机还没安装 Python，解释器列表会是空的，请先按上文「安装 PyCharm」一节安装 Python 并加入 PATH。
 
 要安装 Python，请使用官方文档进行安装，或者按照如下所示的说明进行操作:
 
-![Install Python - PyCharm Tutorial - Edureka](img/settings.png)
+![Install Python - PyCharm Tutorial - Edureka](../img/settings.png)
 
 下图的小齿轮是旧版解释器入口。当前版本可在 **Settings → Python → Interpreter → Add Interpreter → Add Local Interpreter** 中配置本地解释器，详见[配置 Python 解释器](https://www.jetbrains.com/help/pycharm/configuring-python-interpreter.html)。
 
-![Install Python - PyCharm Tutorial - Edureka](img/add_python_interpret.png)
+![Install Python - PyCharm Tutorial - Edureka](../img/add_python_interpret.png)
 
 系统解释器也必须来自已安装的 Python（安装方法见上文「安装 PyCharm」一节）；Windows 和 macOS 的新建项目对话框也提供下载安装 Python 的选项。一定要检查所选解释器的路径和版本。
 
@@ -193,7 +193,7 @@ PyCharm 允许开发人员连接各种机器并远程构建软件应用程序。
 
 查看以下截图供您参考:
 
-![First Program - PyCharm Tutorial - Edureka](img/hello_world.png)
+![First Program - PyCharm Tutorial - Edureka](../img/hello_world.png)
 
 在这里，我打出了所有代码的黄金标准 hello world 程序！
 
@@ -211,7 +211,7 @@ PyCharm 允许开发人员连接各种机器并远程构建软件应用程序。
 
 最后一步是点击**应用**并关闭窗口，配置被添加和设置。很简单，对吧？
 
-![Adding configuration - Pycharm tutorial - Edureka](img/run_configurations.png)
+![Adding configuration - Pycharm tutorial - Edureka](../img/run_configurations.png)
 
 因此，在设置好配置之后，您就可以执行代码了。
 
@@ -232,7 +232,7 @@ print("Hello edureka!")
 
 **输出:**
 
-![Hello World - Pycharm tutorial - Edureka](img/output_hello.png)
+![Hello World - Pycharm tutorial - Edureka](../img/output_hello.png)
 
 从上面的截图可以看出，我们在 **Run 工具窗口中获得了正确的输出。**
 
@@ -278,7 +278,7 @@ print("Hello edureka!")
 
 如下图所示。您可以根据需要设置任意数量的断点，并分解和执行代码。
 
-![Pycharm debugging - Pycharm tutorial - Edureka](img/debugging.png)
+![Pycharm debugging - Pycharm tutorial - Edureka](../img/debugging.png)
 
 您还可以使用 **Watch** 选项来检查哪些值被输入到哪些变量中。这绝对是一个很大的优势，当与内联调试器一起使用时，它为任何程序员增加了巨大的优势。
 
@@ -296,11 +296,11 @@ print("Hello edureka!")
 
 在 Ctrl + D 之前:
 
-**![Code duplication - Pycharm tutorial - Edureka](img/before_copy.png)**
+**![Code duplication - Pycharm tutorial - Edureka](../img/before_copy.png)**
 
 在 Ctrl + D 之后:
 
-**![Code duplication - Pycharm tutorial - Edureka](img/after_copy.png)**
+**![Code duplication - Pycharm tutorial - Edureka](../img/after_copy.png)**
 
 ### **跟踪文件变化:**
 
@@ -308,17 +308,17 @@ print("Hello edureka!")
 
 看看下面的图片:
 
-**![Tracking changes to file](img/tracking_changes.png)**
+**![Tracking changes to file](../img/tracking_changes.png)**
 
 ### **重构:**
 
 假设你有一个名为“x”的变量，你在程序中使用了大约 100 次，突然你决定“x”必须变成“y”。常规的方法是找到每个 x，然后用 y 来改变它，对吗？其实不是！
 
-![Refactoring - Pycharm tutorial - Edureka](img/refactoring.png)
+![Refactoring - Pycharm tutorial - Edureka](../img/refactoring.png)
 
 PyCharm 支持一种智能重构技术，在这种技术中，您只需要知道是否选择该变量并选择重构设置。如果您一次更改它，那么只需单击一下，该变量的所有出现都会更改。最大的优点是，这对于一定范围内的变量也非常适用。
 
-**![Refactoring - Pycharm tutorial - Edureka](img/intellent_refactoring.png)**
+**![Refactoring - Pycharm tutorial - Edureka](../img/intellent_refactoring.png)**
 
 这是在重构之后，只需点击一下鼠标就可以改变变量和范围内的一切。很大的优势，对吧？
 
@@ -328,7 +328,7 @@ PyCharm 支持一种智能重构技术，在这种技术中，您只需要知道
 
 看看下面的图片:
 
-![Intelligent Typing - PyCharm Tutorial - Edureka](img/intelligent_typing.png)
+![Intelligent Typing - PyCharm Tutorial - Edureka](../img/intelligent_typing.png)
 
 ### **列选择:**
 
@@ -340,7 +340,7 @@ PyCharm 支持一种智能重构技术，在这种技术中，您只需要知道
 
 为了更清楚地了解选择，请查看下图:
 
-![Column Selection - Pycharm Tutorial - Edureka](img/column_selection.png)
+![Column Selection - Pycharm Tutorial - Edureka](../img/column_selection.png)
 
 ## 解释器与终端环境核对
 

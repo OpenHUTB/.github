@@ -68,7 +68,7 @@ Linux 科学上网配置[教程](https://clash-verge-rev.github.io/guide/quickst
 ```shell
 cd $HOME/.config/clash/
 ```
-![ImageDepth](img/internet/agent_config.jpg)
+![ImageDepth](../img/internet/agent_config.jpg)
 将Clash中的订阅地址写入`config.yaml`文件。
 
 打开 Ubuntu 的“设置”管理，在“网络”内将“网络代理”的“自动”改为“手动”，根据以下内容进行填写 HTTP、HTTPS 和 Socks 地址
@@ -90,10 +90,10 @@ cd $HOME/.config/clash/
 sudo dpkg -i stellar_10.2.2_amd64.deb
 # 登录账号后启动代理
 ```
-![](./img/internet/stellar.png)
+![](../img/internet/stellar.png)
 
 如果不能正常代理上网，尝试使用全局模式。
 
 #### TortoiseGit 网络代理配置
 如果使用TortoiseGit作为git的图形化界面软件，首页在文件资源管理器空白位置右键，选择`TortoiseGit->Setting`，然后在弹出的界面进行如下配置：
-![ImageDepth](img/internet/internet.jpg)
+![ImageDepth](../img/internet/internet.jpg)

@@ -29,7 +29,7 @@ Blender 是一款**免费开源的三维创作软件**，由荷兰 Blender Found
 
 ## 2. 它在社区里做什么 <span id="role"></span>
 
-根据社区的[组织形式文档](./org/architecture.md)，OpenHUTB 的技术分工分为三条线：
+根据社区的[组织形式文档](../community/architecture.md)，OpenHUTB 的技术分工分为三条线：
 
 | 方向 | 主要语言 / 工具 | 门槛 |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Blender 是一款**免费开源的三维创作软件**，由荷兰 Blender Found
 
 首次打开 Blender，默认场景中包含一个立方体、一台摄像机和一盏灯光。界面按区域划分，整体布局如下：
 
-![Blender 默认界面](./img/blender_interface.png)
+![Blender 默认界面](../img/blender_interface.png)
 
 *图 1：Blender 4.5.3 首次启动后的默认界面（中文界面）。图中各区域的名称与作用见下表。*
 
@@ -90,7 +90,7 @@ Blender 是一款**免费开源的三维创作软件**，由荷兰 Blender Found
 
 打开软件后第一件事，是学会怎么看你的模型：
 
-![按住鼠标中键拖动即可旋转视角](./img/blender_orbit.gif)
+![按住鼠标中键拖动即可旋转视角](../img/blender_orbit.gif)
 
 *图 2（动图）：按住鼠标中键拖动，视角会绕模型转动。*
 
@@ -116,7 +116,7 @@ Blender 的操作高度依赖快捷键，初学时记住下面这些即可完成
 
 除了记颜色，还可以用数字小键盘直接跳到标准角度，省下大量拖鼠标的时间：
 
-![按下数字小键盘 1 / 3 / 7 得到的三个标准视图](./img/blender_views.png)
+![按下数字小键盘 1 / 3 / 7 得到的三个标准视图](../img/blender_views.png)
 
 *图 3：依次按下数字小键盘的 1、3、7，分别得到前视图（正视）、右视图和顶视图。*
 
@@ -127,7 +127,7 @@ Blender 的操作高度依赖快捷键，初学时记住下面这些即可完成
 
 本节给出最小可用流程，更完整的模型接入规范会在社区的模型类任务中进一步展开。
 
-![从建模到导入模拟器的四个步骤](./img/blender_export_flow.png)
+![从建模到导入模拟器的四个步骤](../img/blender_export_flow.png)
 
 *图 4：从建模到导入模拟器的四个步骤，以及导出前需要检查的三项。*
 
@@ -205,6 +205,6 @@ Blender 的工程文件通常不向下兼容，用新版本保存的文件无法
 
 ---
 
-遇到本文没有覆盖的问题，可以在相关仓库的 [Issues 页面](https://github.com/OpenHUTB/hutb/issues) 提问，或参考社区的[提问技巧](./ask_question.md)。
+遇到本文没有覆盖的问题，可以在相关仓库的 [Issues 页面](https://github.com/OpenHUTB/hutb/issues) 提问，或参考社区的[提问技巧](../community/ask_question.md)。
 
 > 说明：本文配图（图 1 至图 4）中，图 1 至图 3 取自 Blender 4.5.3 的中文界面（图 2 为动图，图 3 为三张视图的拼合），图 4 为流程示意图。

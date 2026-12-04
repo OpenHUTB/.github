@@ -7,7 +7,7 @@
 ## 视频下载和处理
 
 
-合并视频和背景文件 [Descanso_pecy.ogg](./video/Descanso_pecy.ogg) <!-- 德斯坎索 -->
+合并视频和背景文件 [Descanso_pecy.ogg](../video/Descanso_pecy.ogg) <!-- 德斯坎索 -->
 ```bat
 ffmpeg -i "record.mp4" -i "Descanso_pecy.ogg" -vcodec copy -acodec copy output.mp4
 rem 解决 Twitter(X) 、抖音上传视频出现的不兼容问题
