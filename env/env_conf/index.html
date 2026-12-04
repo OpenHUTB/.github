@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://openhutb.github.io/.github/env/env_conf/" rel="canonical"/>
+<link href="../../img/favicon.ico" rel="shortcut icon"/>
+<title>搭建自定义开发环境 - 社区介绍</title>
+<link href="../../css/theme.css" rel="stylesheet"/>
+<link href="../../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "\u642d\u5efa\u81ea\u5b9a\u4e49\u5f00\u53d1\u73af\u5883";
+        var mkdocs_page_input_path = "env/env_conf.md";
+        var mkdocs_page_url = "/.github/env/env_conf/";
+      </script>
+<!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../.."> 社区介绍
+        </a><div role="search">
+<form action="../../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/">模拟器简介</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING/">贡献指南</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">贡献相关</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/submit/">文档修改指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/codespace/">基于浏览器的贡献指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/sign_up/">注册 Github 账号</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/vscode_push/">使用 VScode 推送代码</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/pycharm-tutorial/">PyCharm 教程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/resolve_conflict/">使用 TortoiseGit 解决冲突</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/merge_commit/">合并提交</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/vm_disk/">给 Ubuntu 虚拟机硬盘扩容</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/note/">注意事项</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/video_editing/">视频制作流程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/engine_cicd/">Engine CI/CD 配置与复现</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/code-of-conduct/">社区行为准则</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/find_author/">查找文档作者与源码</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">开发环境</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal current" href="./">搭建自定义开发环境</a>
+<ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="#搭建自己的gitlab仓库">搭建自己的gitlab仓库</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#配置-python-开发环境windows">配置 Python 开发环境（Windows）</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#1-安装-python">1. 安装 Python</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#2-看清电脑上有几个-python">2. 看清电脑上有几个 Python</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#3-为-pip-配置国内镜像源">3. 为 pip 配置国内镜像源</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#4-建立虚拟环境">4. 建立虚拟环境</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#5-在-vs-code-里选中这个环境">5. 在 VS Code 里选中这个环境</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#6-安装常用库并验证">6. 安装常用库并验证</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#7-常见问题速查表">7. 常见问题速查表</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#8-保存依赖并在新环境中重建">8. 保存依赖并在新环境中重建</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../wsl/">wsl 安装与配置和卸载</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../remote/rustdesk_tailscale/">远程办公</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">工具与资源</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/tools/">开源工具列表</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/blender/">三维建模软件 Blender 介绍</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/markdown2anything/">Markdown 一键发布到社交平台</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/Minecraft%20Java%20Edition%20Downgrade%20Guide/">Java 版 Minecraft 回退旧版本指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/filee_official_guide/">Filee 文件格式转换工具</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/video/">视频制作</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/internet/">访问加速</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/python/">Python 论文绘图脚本</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">学习与论文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/paper_tips/">论文写作技巧</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/bib_reference_guide/">Latex文献引用编译办法</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/undergraduate/">本科毕业设计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/avf/">论文成果：AVF-BEL 视听融合</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/architecture/">社区组织形式</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ask_question/">提问技巧</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://openhutb.github.io/git/?locale=zh_CN">Git 教程</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Markdown教程</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../..">社区介绍</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href="../.."></a></li>
+<li class="breadcrumb-item">开发环境</li>
+<li class="breadcrumb-item active">搭建自定义开发环境</li>
+<li class="wy-breadcrumbs-aside">
+<a class="icon icon-github" href="https://github.com/OpenHUTB/.github/edit/master/docs/env/env_conf.md"> Edit on GitHub</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="搭建自定义开发环境">搭建自定义开发环境</h1>
+<h2 id="搭建自己的gitlab仓库">搭建自己的gitlab仓库</h2>
+<p>参考<a href="https://blog.csdn.net/weixin_41878425/article/details/134995223">链接</a> 进行配置：
+1. 在盘符(任意盘符)中新建docker文件夹，在docker文件夹中建立gitlab文件夹，在gitlab文件夹中建立config、data、logs三个文件夹 ，如下关系所示：
+    </p><div class="highlight"><pre><span></span><code>docker
+    |-gitlab
+        |-config
+        |-data
+        |-logs
+    |-docker-compose.yml
+</code></pre></div>
+<ol>
+<li>在第1步中新建的docker文件夹中新建文件：docker-compose.yml，内容如下：
+    <div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">'3'</span><span class="w"> </span><span class="c1"># 版本号</span>
+<span class="nt">services</span><span class="p">:</span><span class="w"> </span><span class="c1"># 开启服务</span>
+<span class="w">  </span><span class="nt">gitlab</span><span class="p">:</span><span class="w"> </span><span class="c1"># 服务名称</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="s">'twang2218/gitlab-ce-zh:latest'</span><span class="w"> </span><span class="c1"># 使用镜像</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always</span>
+<span class="w">    </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="s">'GitLab'</span><span class="w"> </span><span class="c1"># 主机名称（自定义）</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="c1"># 环境配置</span>
+<span class="w">      </span><span class="nt">TZ</span><span class="p">:</span><span class="w"> </span><span class="s">'Asia/Shanghai'</span>
+<span class="w">      </span><span class="nt">GITLAB_OMNIBUS_CONFIG</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">        </span><span class="no">external_url 'http://172.21.108.56:1080'</span>
+<span class="w">        </span><span class="no">gitlab_rails['gitlab_shell_ssh_port'] = 1022</span>
+<span class="w">        </span><span class="no">unicorn['port'] = 8888</span>
+<span class="w">        </span><span class="no">nginx['listen_port'] = 8080</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="c1"># 端口映射，格式为“宿主机端口:容器内端口”</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'1080:8080'</span><span class="w">    </span><span class="c1">#http</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'1043:1443'</span><span class="w">    </span><span class="c1">#https</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'1022:22'</span><span class="w">      </span><span class="c1">#ssh</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w"> </span><span class="c1"># 挂载卷</span>
+<span class="w">    </span><span class="c1"># 冒号前是相对于 docker-compose.yml 所在目录的宿主机路径，冒号后是容器内路径</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./gitlab/config:/etc/gitlab</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./gitlab/data:/var/opt/gitlab</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./gitlab/logs:/var/log/gitlab</span>
+</code></pre></div></li>
+</ol>
+<p><code>./gitlab/config</code> 等相对路径以 <code>docker-compose.yml</code> 所在目录为基准。例如，该文件在 <code>D:\docker</code> 时，配置目录解析为 <code>D:\docker\gitlab\config</code>，数据和日志目录也位于同一 <code>gitlab</code> 目录。启动前用 <code>docker compose config</code> 检查 <code>volumes</code> 的 <code>source</code> 是否指向实际创建的目录，规则见 <a href="https://docs.docker.com/reference/compose-file/services/#volumes">Docker Compose 挂载说明</a>。</p>
+<p>先核对示例中的地址与端口：</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>示例值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>external_url</code></td>
+<td><code>http://172.21.108.56:1080</code></td>
+<td>提供给用户的完整访问地址，包含宿主机对外端口</td>
+</tr>
+<tr>
+<td><code>nginx['listen_port']</code></td>
+<td><code>8080</code></td>
+<td>GitLab 在容器内监听的 HTTP 端口</td>
+</tr>
+<tr>
+<td><code>ports</code> 中的 HTTP 映射</td>
+<td><code>1080:8080</code></td>
+<td>将宿主机的 1080 端口转发到容器内的 8080 端口</td>
+</tr>
+<tr>
+<td><code>gitlab_shell_ssh_port</code> 与 SSH 映射</td>
+<td><code>1022</code>、<code>1022:22</code></td>
+<td>对外公布的 SSH 端口与宿主机映射端口一致</td>
+</tr>
+</tbody>
+</table>
+<p><code>172.21.108.56</code> 是示例地址，应替换为其他设备能够访问的服务器 IP 或域名。<code>external_url</code> 会影响 GitLab 页面提供的站点地址和 HTTP 克隆地址；如果把对外 HTTP 端口改为 <code>2080</code>，应同时把 <code>external_url</code> 改为 <code>http://服务器地址:2080</code>，把 HTTP 映射改为 <code>2080:8080</code>。容器内仍监听 8080 时，<code>nginx['listen_port']</code> 保持为 <code>8080</code>。</p>
+<p>部署后，打开 <code>http://服务器地址:1080</code>，再到项目页面复制 HTTP 克隆地址，确认两处地址都包含实际对外端口。使用 SSH 克隆时，核对页面给出的 SSH 地址与 <code>1022:22</code> 对应；端口可以连接但页面链接指向其他端口时，需检查 <code>external_url</code>，而不是只检查防火墙。</p>
+<p>端口配置可参考 <a href="https://docs.gitlab.com/install/docker/configuration/#expose-gitlab-on-different-ports">GitLab Docker 自定义端口说明</a>。</p>
+<ol>
+<li>执行docker-compose.yml文件完成服务器部署
+    <div class="highlight"><pre><span></span><code>docker-compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div>
+修改 <code>docker-compose.yml</code> 中的端口、环境变量或挂载目录后，需要重新应用配置。<code>restart</code> 只重启已有容器，不会按修改后的 Compose 文件重新创建它。</li>
+</ol>
+<p>先在 <code>docker-compose.yml</code> 所在目录检查配置；没有报错后，再更新 <code>gitlab</code> 服务：</p>
+<div class="highlight"><pre><span></span><code>docker-compose<span class="w"> </span>config<span class="w"> </span>--quiet
+docker-compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>gitlab
+</code></pre></div>
+<p><code>up -d</code> 会在配置变化时重新创建相关容器。启动后继续检查状态和最近的日志，等待 GitLab 完成初始化，再打开页面：</p>
+<div class="highlight"><pre><span></span><code>docker-compose<span class="w"> </span>ps
+docker-compose<span class="w"> </span>logs<span class="w"> </span>--tail<span class="o">=</span><span class="m">100</span><span class="w"> </span>gitlab
+</code></pre></div>
+<p>使用新版 Compose 时，把上述命令中的 <code>docker-compose</code> 换成 <code>docker compose</code>。如果 <code>config --quiet</code> 报错，先按报错位置修正 YAML，再运行 <code>up</code>。修改挂载路径不会自动搬迁旧目录中的数据，已有仓库需要先保留原目录并确认新路径内容。</p>
+<p>只想重启服务、没有修改 Compose 配置时，仍可以使用 <code>docker-compose restart gitlab</code>。命令行为见 <a href="https://docs.docker.com/reference/cli/docker/compose/restart/">Docker 的 restart 说明</a>和 <a href="https://docs.docker.com/reference/cli/docker/compose/up/">up 说明</a>。</p>
+<p>如果本机可以访问 <a href="http://127.0.0.1:1080">http://127.0.0.1:1080</a>，但局域网内其他设备无法访问 <a href="http://172.21.108.56:1080">http://172.21.108.56:1080</a>，可以依次检查：</p>
+<ol>
+<li>在 <code>docker-compose.yml</code> 所在目录运行 <code>docker-compose ps</code>，确认 GitLab 容器正在运行，并检查端口绑定。例如，<code>0.0.0.0:1080-&gt;8080/tcp</code> 表示该端口对所有 IPv4 网卡开放；如果仅绑定到 <code>127.0.0.1</code>，其他设备就无法通过局域网地址访问。使用新版 Compose 时，命令为 <code>docker compose ps</code>。</li>
+<li>在服务器上运行 <code>Test-NetConnection 127.0.0.1 -Port 1080</code>，确认本机端口可以连接。</li>
+<li>在局域网内另一台 Windows 设备上运行 <code>Test-NetConnection 172.21.108.56 -Port 1080</code>，检查远程端口是否可达。</li>
+<li>如果远程端口不通，在 Windows Defender 防火墙中为 TCP 1080 添加入站规则，并把规则限制在需要访问的网络范围内。</li>
+</ol>
+<p>不建议关闭所有防火墙。端口映射或规则配置错误时，关闭防火墙不能解决根本问题，还会让其他服务失去保护。排查完成后，再用实际服务器地址替换示例中的 <code>172.21.108.56</code>。</p>
+<ol>
+<li>使用
+   执行命令克隆仓库（附带端口）：
+    <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>http://172.21.108.56:1080/root/actors
+</code></pre></div></li>
+</ol>
+<h2 id="配置-python-开发环境windows">配置 Python 开发环境（Windows）</h2>
+<p>社区里人车模拟器的 Python 接口，以及各类算法实验，都在 Python 环境下运行。本节从零开始：装 Python → 配镜像源 → 建虚拟环境 → 在 VS Code 里选中它。全部以 Windows 为例。</p>
+<h3 id="1-安装-python">1. 安装 Python</h3>
+<ol>
+<li>打开 <a href="https://www.python.org/downloads/windows/">Python 官方下载页</a> ，选择 Python 3.13 的 <code>Windows installer (64-bit)</code> 下载。如果项目文档明确要求某个版本，以项目要求为准，不要随意换版本。</li>
+<li>运行安装程序，<strong>先勾选 <code>Add python.exe to PATH</code></strong>，再点 <code>Install Now</code>。这一步漏勾，后面所有命令都会提示「不是内部或外部命令」，这是新手最常见的第一个坑。</li>
+<li>安装结束后，<strong>重新打开一个</strong>终端窗口（已经打开的窗口不会刷新环境变量），执行：</li>
+</ol>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>--version
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>--version
+</code></pre></div>
+<p>两条命令都能输出版本号，说明装好了。</p>
+<h3 id="2-看清电脑上有几个-python">2. 看清电脑上有几个 Python</h3>
+<p>一台机器上经常不止一个 Python：系统装的、某些编辑器自带的、Anaconda 的……混用会导致「明明装了包却导入不了」。Windows 自带的 Python 启动器可以把它们列出来：</p>
+<div class="highlight"><pre><span></span><code>py<span class="w"> </span>--list
+</code></pre></div>
+<p>输出中带 <code>*</code> 的是默认版本。需要指定版本运行时用 <code>py -3.13 脚本名.py</code> 这样的写法。更多说明可参考 Python 官方文档：</p>
+<ul>
+<li><a href="https://docs.python.org/3.13/using/windows.html#python-launcher-for-windows">Python Launcher for Windows</a></li>
+</ul>
+<p><strong>装包时统一用 <code>python -m pip install 包名</code>，而不是直接 <code>pip install 包名</code></strong>。前者保证包被装进当前 <code>python</code> 对应的环境，后者可能装到另一个 Python 上。</p>
+<h3 id="3-为-pip-配置国内镜像源">3. 为 pip 配置国内镜像源</h3>
+<p>直接从官方源下载常常很慢甚至超时。配置清华镜像源（写进用户配置，一次生效、长期有效）：</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>global.index-url<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+</code></pre></div>
+<p>确认是否生效：</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>config<span class="w"> </span>list
+</code></pre></div>
+<p>输出中出现 <code>global.index-url='https://pypi.tuna.tsinghua.edu.cn/simple'</code> 即为成功。</p>
+<h3 id="4-建立虚拟环境">4. 建立虚拟环境</h3>
+<p>虚拟环境是项目专属的一份独立 Python，各项目的依赖互不干扰。<strong>每个项目建一个，这是必须的习惯，不是可选优化</strong>——直接在系统 Python 上装包，早晚会遇到两个项目要求同一个库的不同版本。</p>
+<p>进入项目目录，创建名为 <code>.venv</code> 的环境：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>你的项目目录
+python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</code></pre></div>
+<p>激活它。不同终端用的命令不一样，请按自己当前打开的终端选择：</p>
+<div class="highlight"><pre><span></span><code><span class="c"># PowerShell</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code># cmd
+.venv\Scripts\activate.bat
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Git Bash</span>
+<span class="nb">source</span><span class="w"> </span>.venv/Scripts/activate
+</code></pre></div>
+<p>不同 Shell 激活虚拟环境的方式可参考 Python 官方文档：<a href="https://docs.python.org/3.13/library/venv.html#how-venvs-work">How virtual environments work</a></p>
+<p>激活成功后，命令行开头会出现 <code>(.venv)</code>。此后 <code>python</code>、<code>pip</code> 都指向这个环境。退出用：</p>
+<div class="highlight"><pre><span></span><code>deactivate
+</code></pre></div>
+<h4 id="不激活也能使用虚拟环境">不激活也能使用虚拟环境</h4>
+<p>激活只是让终端优先找到虚拟环境中的 Python。如果 PowerShell 提示禁止运行脚本，可以直接调用环境里的解释器，无需先修改执行策略。在项目目录执行：</p>
+<div class="highlight"><pre><span></span><code><span class="p">&amp;</span> <span class="s2">".\.venv\Scripts\python.exe"</span> <span class="n">-m</span> <span class="n">pip</span> <span class="p">-</span><span class="n">-version</span>
+<span class="p">&amp;</span> <span class="s2">".\.venv\Scripts\python.exe"</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">numpy</span>
+<span class="p">&amp;</span> <span class="s2">".\.venv\Scripts\python.exe"</span> <span class="n">-c</span> <span class="s2">"import sys, numpy; print(sys.executable); print(sys.prefix != sys.base_prefix)"</span>
+</code></pre></div>
+<p>第一条输出的 pip 路径应位于项目的 <code>.venv</code> 中；最后一条先输出解释器路径，再输出 <code>True</code>，表示当前使用的是虚拟环境。运行项目脚本时也使用同一个解释器，例如 <code>&amp; ".\.venv\Scripts\python.exe" .\main.py</code>，其中 <code>main.py</code> 换成实际文件名。路径加引号后也适用于项目目录含空格的情况。</p>
+<p>如果确实需要激活，可只为当前 PowerShell 窗口设置：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Set-ExecutionPolicy</span> <span class="n">-Scope</span> <span class="k">Process</span> <span class="n">-ExecutionPolicy</span> <span class="n">RemoteSigned</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<p>关闭此窗口后，该范围的设置结束。受单位统一策略管理的电脑按管理要求使用；直接调用解释器仍可用于选择项目环境。重新打开终端后，也应重新选择解释器或激活环境。虚拟环境目录不提交到 Git，项目依赖通过依赖清单安装。</p>
+<p>原理见 <a href="https://docs.python.org/3.13/library/venv.html#how-venvs-work">Python：虚拟环境的工作方式</a>。</p>
+<h3 id="5-在-vs-code-里选中这个环境">5. 在 VS Code 里选中这个环境</h3>
+<ol>
+<li>在 VS Code 扩展商店安装 <strong>Python</strong> 扩展（搜索 <code>Python</code>，发布者为 Microsoft）。</li>
+<li>按 <code>Ctrl+Shift+P</code>，输入 <code>Python: Select Interpreter</code>，选择路径中带 <code>.venv</code> 的那一项。</li>
+<li>新建终端（菜单「终端 → 新建终端」）会自动激活虚拟环境，命令行前同样出现 <code>(.venv)</code>。**如果跳过该步骤，VS Code 可能仍使用系统 Python 执行代码，造成“终端导入成功，但点击运行报错”的现象。</li>
+</ol>
+<h3 id="6-安装常用库并验证">6. 安装常用库并验证</h3>
+<p>以数据科学常用的一套为例，按需增删：</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>pandas<span class="w"> </span>scikit-learn<span class="w"> </span>matplotlib<span class="w"> </span>jupyter
+</code></pre></div>
+<p>装完验证能否导入：</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import numpy, pandas, sklearn, matplotlib; print('ok')"</span>
+</code></pre></div>
+<p>输出 <code>ok</code> 即完成。</p>
+<h3 id="7-常见问题速查表">7. 常见问题速查表</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'python' 不是内部或外部命令</code></td>
+<td>安装时未勾选 Add to PATH</td>
+<td>重新运行安装包 → <code>Modify</code> → 补勾该项，或卸载重装</td>
+</tr>
+<tr>
+<td>装包时报 <code>PermissionError</code> / 拒绝访问</td>
+<td>正在往系统 Python 里装</td>
+<td>改用虚拟环境（第 4 步），通过该环境的 Python 安装</td>
+</tr>
+<tr>
+<td>pip 下载极慢或 <code>Read timed out</code></td>
+<td>连的是境外官方源</td>
+<td>配置镜像源（第 3 步）</td>
+</tr>
+<tr>
+<td>PowerShell 提示禁止运行脚本</td>
+<td>执行策略限制</td>
+<td>直接调用 <code>.venv\Scripts\python.exe</code>，或使用第 4 步的当前窗口设置</td>
+</tr>
+<tr>
+<td>终端能 import，VS Code 运行却报 <code>ModuleNotFoundError</code></td>
+<td>编辑器选中的解释器不是装包的那个</td>
+<td><code>Ctrl+Shift+P</code> → <code>Python: Select Interpreter</code> 改选 <code>.venv</code></td>
+</tr>
+<tr>
+<td><code>python -m venv</code> 报 ensurepip 失败</td>
+<td>Python 安装不完整</td>
+<td>重新运行安装包，选择 <code>Repair</code> 修复；若问题依旧，卸载后重新安装</td>
+</tr>
+<tr>
+<td>pip 提示版本过旧</td>
+<td>安装包自带的 pip 较老</td>
+<td><code>python -m pip install --upgrade pip</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-保存依赖并在新环境中重建">8. 保存依赖并在新环境中重建</h3>
+<p>虚拟环境目录与创建它的 Python 和本机路径有关，不适合直接复制到另一台电脑。需要交接项目时，应保留源码、依赖清单和 Python 版本，并在目标电脑重新创建环境。</p>
+<p>在已经确认可用的项目环境中执行：</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>--version
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>check
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements-local.txt
+</code></pre></div>
+<p>先查看 <code>pip check</code> 是否报告依赖冲突，再打开 <code>requirements-local.txt</code>，检查其中是否含本机路径或只在当前电脑使用的包。<code>pip freeze</code> 记录的是当前已安装版本，不会自动判断哪些是项目必需依赖；它也不能代替对 Python 版本和系统条件的说明。项目已有维护好的 <code>requirements.txt</code> 时优先使用它，不要用上述输出直接覆盖。</p>
+<p>在另一台 Windows 电脑上，先按项目要求安装对应版本的 Python，再进入项目目录执行：</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements-local</span><span class="p">.</span><span class="n">txt</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">check</span>
+</code></pre></div>
+<p>最后用这个环境运行项目的最小示例，确认能够导入依赖并得到预期结果。提交文件前，将 <code>.venv/</code> 加入项目的 <code>.gitignore</code>，保留依赖清单，不上传整个虚拟环境。</p>
+<p>参考：<a href="https://docs.python.org/3/library/venv.html">Python 虚拟环境说明</a>、<a href="https://pip.pypa.io/en/stable/cli/pip_freeze/">pip freeze</a>、<a href="https://pip.pypa.io/en/stable/cli/pip_check/">pip check</a>。</p>
+<hr/>
+<blockquote>
+<p>本页最近一次修改：2026-12-04 · Dame-time-0034 · 提交 <a href="https://github.com/OpenHUTB/.github/commit/d6c6547"><code>d6c6547</code></a></p>
+</blockquote></div>
+</div>
+</div><footer>
+<div aria-label="Footer Navigation" class="rst-footer-buttons" role="navigation">
+<a class="btn btn-neutral float-left" href="../../community/find_author/" title="查找文档作者与源码"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+<a class="btn btn-neutral float-right" href="../wsl/" title="wsl 安装与配置和卸载">Next <span class="icon icon-circle-arrow-right"></span></a>
+</div>
+<hr>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</hr></footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a class="fa fa-github" href="https://github.com/OpenHUTB/.github" style="color: #fcfcfc"> GitHub</a>
+</span>
+<span><a href="../../community/find_author/" style="color: #fcfcfc">« Previous</a></span>
+<span><a href="../wsl/" style="color: #fcfcfc">Next »</a></span>
+</span>
+</div>
+<script src="../../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "../..";</script>
+<script src="../../js/theme_extra.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>

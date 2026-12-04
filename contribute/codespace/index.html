@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://openhutb.github.io/.github/contribute/codespace/" rel="canonical"/>
+<link href="../../img/favicon.ico" rel="shortcut icon"/>
+<title>基于浏览器的贡献指南 - 社区介绍</title>
+<link href="../../css/theme.css" rel="stylesheet"/>
+<link href="../../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "\u57fa\u4e8e\u6d4f\u89c8\u5668\u7684\u8d21\u732e\u6307\u5357";
+        var mkdocs_page_input_path = "contribute/codespace.md";
+        var mkdocs_page_url = "/.github/contribute/codespace/";
+      </script>
+<!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../.."> 社区介绍
+        </a><div role="search">
+<form action="../../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/">模拟器简介</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING/">贡献指南</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">贡献相关</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../submit/">文档修改指南</a>
+</li>
+<li class="toctree-l1 current"><a class="reference internal current" href="./">基于浏览器的贡献指南</a>
+<ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="#1-fork-仓库">1. Fork 仓库</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#2-启用自动化流水线">2. 启用自动化流水线</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#3-修改项目">3. 修改项目</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#在-codespace-中预览完整文档网站">在 Codespace 中预览完整文档网站</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#4-提交修改">4. 提交修改</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#5-检查修改内容的正确性">5. 检查修改内容的正确性</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#6-创建-pull-request">6. 创建 Pull Request</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#暂时离开与下次继续">暂时离开与下次继续</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#重进-codespace-后的检查步骤">重进 Codespace 后的检查步骤</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#离开前的检查">离开前的检查</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dev/sign_up/">注册 Github 账号</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dev/vscode_push/">使用 VScode 推送代码</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pycharm-tutorial/">PyCharm 教程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../resolve_conflict/">使用 TortoiseGit 解决冲突</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dev/merge_commit/">合并提交</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dev/vm_disk/">给 Ubuntu 虚拟机硬盘扩容</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../note/">注意事项</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../video_editing/">视频制作流程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../engine_cicd/">Engine CI/CD 配置与复现</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/code-of-conduct/">社区行为准则</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/find_author/">查找文档作者与源码</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">开发环境</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../env/env_conf/">搭建自定义开发环境</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../env/wsl/">wsl 安装与配置和卸载</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../remote/rustdesk_tailscale/">远程办公</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">工具与资源</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/tools/">开源工具列表</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/blender/">三维建模软件 Blender 介绍</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/markdown2anything/">Markdown 一键发布到社交平台</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/Minecraft%20Java%20Edition%20Downgrade%20Guide/">Java 版 Minecraft 回退旧版本指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/filee_official_guide/">Filee 文件格式转换工具</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/video/">视频制作</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/internet/">访问加速</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/python/">Python 论文绘图脚本</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">学习与论文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/paper_tips/">论文写作技巧</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/bib_reference_guide/">Latex文献引用编译办法</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/undergraduate/">本科毕业设计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/avf/">论文成果：AVF-BEL 视听融合</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/architecture/">社区组织形式</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ask_question/">提问技巧</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://openhutb.github.io/git/?locale=zh_CN">Git 教程</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Markdown教程</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../..">社区介绍</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href="../.."></a></li>
+<li class="breadcrumb-item">贡献相关</li>
+<li class="breadcrumb-item active">基于浏览器的贡献指南</li>
+<li class="wy-breadcrumbs-aside">
+<a class="icon icon-github" href="https://github.com/OpenHUTB/.github/edit/master/docs/contribute/codespace.md"> Edit on GitHub</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="基于浏览器的贡献指南">基于浏览器的贡献指南</h1>
+<p>本指南介绍如何通过GitHub Codespaces（基于浏览器的在线开发环境）为OpenHUTB项目做贡献</p>
+<h2 id="1-fork-仓库">1. Fork 仓库</h2>
+<p><strong><a href="https://openhutb.github.io/.github/contribute/dev/sign_up/">注册</a> 并登录 GitHub 账号</strong>，在 <a href="https://github.com/OpenHUTB/hutb">想要修改的开源孪创仓库</a> 页面右上角点击<code>Fork</code></p>
+<p><img alt="" src="../../img/codespace/fork.png"/></p>
+<p>在弹出的页面点击<code>Create fork</code>，<strong>创建分叉</strong>到个人仓库。</p>
+<p><img alt="" src="../../img/codespace/create_fork.png"/></p>
+<p>出现的页面即为社区仓库的拷贝。</p>
+<h2 id="2-启用自动化流水线">2. 启用自动化流水线</h2>
+<p>进入仓库的 <code>Actions</code> 标签页，在首次访问 Fork 仓库的 Actions 页面时，会弹出提示框，点击绿色按钮 <strong>I understand my workflows, go ahead and enable them</strong>，即可启用工作流。</p>
+<p><img alt="" src="../../img/codespace/actions.png"/></p>
+<p>点击“Settings -&gt; Actions -&gt; General -&gt; Workflow permissions -&gt; read and write permissions” 启用项目的 Action 写入权限。</p>
+<p><img alt="" src="../../img/codespace/action_general.png"/></p>
+<p><img alt="" src="../../img/codespace/write_permission.png"/></p>
+<h2 id="3-修改项目">3. 修改项目</h2>
+<p>点击“Code -&gt; Create codespace on master”创建在线编辑器
+<img alt="" src="../../img/codespace/create_codespace.png"/></p>
+<p>等待一会儿，就可以在浏览器中显示 VSCode 编辑器打开的项目，点击“信任文件并继续”</p>
+<p><img alt="" src="../../img/codespace/vscode.png"/></p>
+<p>在开始编辑前，建议先从 <code>master</code> 创建独立的特性分支，避免将本次修改直接提交到主分支。点击 VS Code 左下角的当前分支名，选择 <strong>Create new branch...</strong>，输入简短且能说明改动的分支名（例如 <code>docs/update-guide</code>），并确认状态栏已切换到新分支后再编辑文件。</p>
+<blockquote>
+<p>在左侧「资源管理器」点击目标文件，在中间编辑区域修改内容。点击编辑区右上角的 <code>\</code>Open Preview to the side``，打开侧边预览查看修改效果。</p>
+</blockquote>
+<p><img alt="" src="../../img/codespace/edit.png"/></p>
+<p>编辑完成后，按 <code>Ctrl+S</code> 保存文件，并通过预览检查内容和排版。保存只会更新当前 Codespace 中的文件，还需要按照下一步完成“提交”和“同步更改”，才能将修改上传到个人 GitHub 仓库。</p>
+<h3 id="在-codespace-中预览完整文档网站">在 Codespace 中预览完整文档网站</h3>
+<p>编辑器侧边的 Markdown 预览适合检查段落和列表。修改导航、公式或站点插件相关内容时，还应启动项目的 MkDocs 网站，检查实际页面。本节以 <code>OpenHUTB/.github</code> 文档仓库为例。</p>
+<p>打开终端，进入同时包含 <code>mkdocs.yml</code> 和 <code>requirements.txt</code> 的仓库根目录，然后执行：</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>mkdocs<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python<span class="w"> </span>-m<span class="w"> </span>mkdocs<span class="w"> </span>serve<span class="w"> </span>--dev-addr<span class="w"> </span><span class="m">0</span>.0.0.0:8000
+</code></pre></div>
+<p>这里的激活命令适用于 Codespaces 常见的 Linux 终端；已建好 <code>.venv</code> 时只需重新激活，不必重复创建。安装依赖后，等待终端出现服务启动信息，再打开底部的“端口（Ports）”标签页：</p>
+<ol>
+<li>找到 <code>8000</code> 端口；未自动出现时，点击“添加端口”并输入 <code>8000</code>。</li>
+<li>点击该端口的“在浏览器中打开”。保留端口的专用可见性即可，个人检查无需公开端口。</li>
+<li>从网站导航进入本次修改的页面，检查图片、站内链接、公式和目录。保存源文件后，等待构建完成，再刷新页面确认变化。</li>
+</ol>
+<p>此时应使用端口面板提供的转发地址；个人电脑的 <code>localhost:8000</code> 并不是 Codespace 的地址。若配置中的 <code>site_url</code> 带有子路径，终端给出的访问路径可能也带有该前缀，应保留完整路径。</p>
+<p>检查结束后，在运行服务的终端按 <code>Ctrl+C</code> 停止。这个预览地址只在服务运行期间可用；正式发布后的固定地址仍按第 5 步检查。站点输出目录 <code>site/</code> 和 <code>.venv/</code> 不加入本次提交。</p>
+<p>命令说明见 <a href="https://www.mkdocs.org/user-guide/configuration/#dev_addr">MkDocs：开发服务器地址</a>，端口操作见 <a href="https://docs.github.com/zh/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace">GitHub：转发 Codespaces 端口</a>。</p>
+<h2 id="4-提交修改">4. 提交修改</h2>
+<p>点击左侧分叉图标的“源代码管理”，弹出提交页面。
+点击更改的内容，确认中间的工作树对比中（左侧为修改之前的内容，右侧为修改之后的内容）的修改为想要修改的内容。再填写提交信息，点击“提交”。</p>
+<p><img alt="" src="../../img/codespace/commit.png"/></p>
+<p>然后点击“同步更改”，将提交推送到个人仓库的当前特性分支（例如 <code>origin/docs/update-guide</code>）。这时左侧“图表”中多了一项刚才提交的内容。</p>
+<p><img alt="" src="../../img/codespace/commited.png"/></p>
+<h2 id="5-检查修改内容的正确性">5. 检查修改内容的正确性</h2>
+<p>回到仓库页面，发现有内容领先于开源孪创社区分支（commits ahead of OpenHUTB/.github:master）</p>
+<p><img alt="" src="../../img/codespace/commits_ahead.png"/></p>
+<p>提交并同步后，进入个人仓库的 Actions 页面，查看对应本次提交的运行记录。黄色表示任务尚未完成，绿色勾表示成功，红色叉表示失败。如果运行失败，点击该记录，进入失败的任务并展开报错步骤，根据日志中的具体错误排查。</p>
+<p><img alt="" src="../../img/codespace/workflow_runs.png"/></p>
+<p>点击“Settings -&gt; Pages -&gt; Branch -&gt; None -&gt; gh-pages -&gt; Save” 部署生成的 gh-pages 分支（网页文件），该步骤只需要执行一次
+<img alt="" src="../../img/codespace/gh_pages.png"/></p>
+<p>点击“Actions”查看部署链接：</p>
+<p><img alt="" src="../../img/codespace/deployment.png"/></p>
+<p>点击部署的链接（后面部署该链接都不变）</p>
+<p><img alt="" src="../../img/codespace/deply_link.png"/></p>
+<p><img alt="" src="../../img/codespace/pages.png"/></p>
+<h2 id="6-创建-pull-request">6. 创建 Pull Request</h2>
+<p>在项目主页点击“Contribute -&gt; Open pull request”</p>
+<p>填写 PR 时，确认 base repository 是社区的目标仓库、base branch 是目标分支（例如 <code>OpenHUTB/hutb:master</code>），head repository 是个人 fork、head branch 是刚创建的特性分支。这样 PR 会指向社区仓库，而不是个人 fork 的主分支。</p>
+<p><img alt="" src="../../img/codespace/open_PR.png"/></p>
+<p>填写标题和详细描述信息，点击“Create pull request”</p>
+<p><img alt="" src="../../img/codespace/PR.png"/></p>
+<p>将会跳转到社区仓库的 Pull Request 页面，等待其他人评论。如果其他人提出问题，则返回<a href="#3-%E4%BF%AE%E6%94%B9%E9%A1%B9%E7%9B%AE">第 3 步“修改项目”</a>继续在 VSCode 中编辑。如果没问题，则会通过并合并到主分支，随后就可以在社区的代码库和页面中看到修改的内容。</p>
+<p><img alt="" src="../../img/codespace/pages_display.png"/></p>
+<p>如果 Pull Request 尚未合并且保持打开状态，收到审核意见后，应在创建该请求时使用的分支上继续修改，完成提交并同步。新的提交会自动追加到原 Pull Request，无需重复创建。同步后可在原请求的 Commits 中确认提交记录，并在 Files changed 中检查最终修改内容。</p>
+<h2 id="暂时离开与下次继续">暂时离开与下次继续</h2>
+<p>关闭浏览器标签页并不会立即停止 Codespace，它会持续运行直到空闲超时。结束编辑时，请先保存文件，将改动提交并推送到个人仓库，再进入 <a href="https://github.com/codespaces">Codespaces 列表</a>，找到对应环境，点击 <code>… → Stop codespace</code>，确认状态变为已停止再离开。</p>
+<blockquote>
+<p>⚠️ 停止不会自动推送代码。</p>
+</blockquote>
+<p>下次继续时，在列表打开原有 Codespace，已保存文件可以恢复；之前运行的预览服务等进程需要重新启动。</p>
+<p>停止后不再消耗算力，但依旧占用存储额度；长期不用，确认代码已备份推送后，可以删除环境释放空间。</p>
+<p>操作说明见 <a href="https://docs.github.com/zh/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace">GitHub：停止和启动 Codespace</a>。</p>
+<h2 id="重进-codespace-后的检查步骤">重进 Codespace 后的检查步骤</h2>
+<p>重新进入 Codespace 后，在终端依次执行检查：
+- 执行 <code>git branch --show-current</code>，确认当前分支和 PR 来源分支一致。
+- 执行 <code>git status --short</code>，核对变更文件列表，确认均为本次待处理内容。
+- 执行 <code>git diff</code> 查看未暂存修改；再执行 <code>git diff --cached</code> 查看已暂存修改。两处核对无误后，再进行编辑、提交与推送。</p>
+<p>若分支、变更文件和预期不一致，先梳理现有修改，妥善留存需要保留的内容，再继续操作。</p>
+<h2 id="离开前的检查">离开前的检查</h2>
+<p>结束编辑前，请确认文件已保存，并查看待提交文件列表；需要稍后继续时，记下当前分支和最后一次提交。这样重新打开环境后，可以从同一位置继续处理。</p>
+<hr/>
+<blockquote>
+<p>本页最近一次修改：2026-12-04 · Dame-time-0034 · 提交 <a href="https://github.com/OpenHUTB/.github/commit/d6c6547"><code>d6c6547</code></a></p>
+</blockquote></div>
+</div>
+</div><footer>
+<div aria-label="Footer Navigation" class="rst-footer-buttons" role="navigation">
+<a class="btn btn-neutral float-left" href="../submit/" title="文档修改指南"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+<a class="btn btn-neutral float-right" href="../dev/sign_up/" title="注册 Github 账号">Next <span class="icon icon-circle-arrow-right"></span></a>
+</div>
+<hr>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</hr></footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a class="fa fa-github" href="https://github.com/OpenHUTB/.github" style="color: #fcfcfc"> GitHub</a>
+</span>
+<span><a href="../submit/" style="color: #fcfcfc">« Previous</a></span>
+<span><a href="../dev/sign_up/" style="color: #fcfcfc">Next »</a></span>
+</span>
+</div>
+<script src="../../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "../..";</script>
+<script src="../../js/theme_extra.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>

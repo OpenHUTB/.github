@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://openhutb.github.io/.github/tools/blender/" rel="canonical"/>
+<link href="../../img/favicon.ico" rel="shortcut icon"/>
+<title>三维建模软件 Blender 介绍 - 社区介绍</title>
+<link href="../../css/theme.css" rel="stylesheet"/>
+<link href="../../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "\u4e09\u7ef4\u5efa\u6a21\u8f6f\u4ef6 Blender \u4ecb\u7ecd";
+        var mkdocs_page_input_path = "tools/blender.md";
+        var mkdocs_page_url = "/.github/tools/blender/";
+      </script>
+<!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../.."> 社区介绍
+        </a><div role="search">
+<form action="../../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/">模拟器简介</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING/">贡献指南</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">贡献相关</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/submit/">文档修改指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/codespace/">基于浏览器的贡献指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/sign_up/">注册 Github 账号</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/vscode_push/">使用 VScode 推送代码</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/pycharm-tutorial/">PyCharm 教程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/resolve_conflict/">使用 TortoiseGit 解决冲突</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/merge_commit/">合并提交</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/vm_disk/">给 Ubuntu 虚拟机硬盘扩容</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/note/">注意事项</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/video_editing/">视频制作流程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/engine_cicd/">Engine CI/CD 配置与复现</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/code-of-conduct/">社区行为准则</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/find_author/">查找文档作者与源码</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">开发环境</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../env/env_conf/">搭建自定义开发环境</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../env/wsl/">wsl 安装与配置和卸载</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../remote/rustdesk_tailscale/">远程办公</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">工具与资源</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tools/">开源工具列表</a>
+</li>
+<li class="toctree-l1 current"><a class="reference internal current" href="./">三维建模软件 Blender 介绍</a>
+<ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="#1-blender-是什么">1. Blender 是什么 </a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#2-它在社区里做什么">2. 它在社区里做什么 </a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#3-下载与安装">3. 下载与安装 </a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#4-界面速览">4. 界面速览 </a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#5-基本操作">5. 基本操作 </a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#51-用鼠标换视角">5.1 用鼠标换视角</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#52-认清方向并快速切到标准视图">5.2 认清方向，并快速切到标准视图</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#6-从-blender-到模拟器">6. 从 Blender 到模拟器 </a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#只导出需要的模型">只导出需要的模型</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#交付前检查外部贴图">交付前检查外部贴图</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#7-学习资源">7. 学习资源 </a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#8-常见问题">8. 常见问题 </a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../markdown2anything/">Markdown 一键发布到社交平台</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Minecraft%20Java%20Edition%20Downgrade%20Guide/">Java 版 Minecraft 回退旧版本指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../filee_official_guide/">Filee 文件格式转换工具</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../video/">视频制作</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../internet/">访问加速</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/python/">Python 论文绘图脚本</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">学习与论文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/paper_tips/">论文写作技巧</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/bib_reference_guide/">Latex文献引用编译办法</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/undergraduate/">本科毕业设计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/avf/">论文成果：AVF-BEL 视听融合</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/architecture/">社区组织形式</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ask_question/">提问技巧</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://openhutb.github.io/git/?locale=zh_CN">Git 教程</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Markdown教程</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../..">社区介绍</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href="../.."></a></li>
+<li class="breadcrumb-item">工具与资源</li>
+<li class="breadcrumb-item active">三维建模软件 Blender 介绍</li>
+<li class="wy-breadcrumbs-aside">
+<a class="icon icon-github" href="https://github.com/OpenHUTB/.github/edit/master/docs/tools/blender.md"> Edit on GitHub</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="三维建模软件-blender-介绍">三维建模软件 Blender 介绍</h1>
+<p>本文为入门篇，介绍Blender的定义、下载安装与基础界面操作，阅读无需编程或建模基础。
+进阶内容（建模流程、骨骼绑定、材质动画、导出规范等）将随社区任务持续补充。</p>
+<ul>
+<li><a href="#what">1. Blender 是什么</a></li>
+<li><a href="#role">2. 它在社区里做什么</a></li>
+<li><a href="#install">3. 下载与安装</a></li>
+<li><a href="#ui">4. 界面速览</a></li>
+<li><a href="#shortcut">5. 基本操作</a></li>
+<li><a href="#export">6. 从 Blender 到模拟器</a></li>
+<li><a href="#learn">7. 学习资源</a></li>
+<li><a href="#faq">8. 常见问题</a></li>
+</ul>
+<hr/>
+<h2 id="1-blender-是什么">1. Blender 是什么 <span id="what"></span></h2>
+<p>Blender 是一款<strong>免费开源的三维创作软件</strong>，由荷兰 Blender Foundation 负责维护，官网：<a href="https://www.blender.org">https://www.blender.org</a>。它覆盖三维制作的完整工作流程，包含建模、雕刻、UV 展开、骨骼绑定、动画、物理模拟、渲染、合成以及视频剪辑等功能。</p>
+<p>对比 Maya、3ds Max、Cinema 4D 这类商业三维软件，Blender 具备以下特点：</p>
+<ul>
+<li><strong>免费且开源</strong>：采用 GNU GPL 协议，无需额外授权、许可密钥或者账号，所有功能开箱即可使用；</li>
+<li><strong>跨平台</strong>：支持 Windows、macOS、Linux 系统，<code>.blend</code> 工程文件能够跨平台打开；</li>
+<li><strong>更新活跃</strong>：大约每四个月就会发布一个正式版本；LTS（Long Term Support，长期支持）版本会提供约两年的维护更新。当前最新长期支持版本为 Blender 5.2 LTS（2026 年 7 月发布，维护至 2028 年 7 月），上一代 4.5 LTS 仍处于支持周期（至 2027 年 7 月），本文截图取自 4.5 LTS 分支下的 4.5.3 版本；</li>
+<li><strong>生态成熟</strong>：官方手册提供简体中文，同时拥有丰富的社区教程、第三方插件与现成模型资源。</li>
+</ul>
+<p>需要注意，Blender 的能力并不局限于三维建模。本社区主要使用它制作三维资产（模型、材质、动作），渲染、动画、视频剪辑等功能也内置在软件中，可以按需使用，无需额外安装其他软件。</p>
+<h2 id="2-它在社区里做什么">2. 它在社区里做什么 <span id="role"></span></h2>
+<p>根据社区的<a href="../../community/architecture/">组织形式文档</a>，OpenHUTB 的技术分工分为三条线：</p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>主要语言 / 工具</th>
+<th>门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算法研究</td>
+<td>Python</td>
+<td>需要机器学习基础</td>
+</tr>
+<tr>
+<td>底层开发</td>
+<td>C++</td>
+<td>门槛最高</td>
+</tr>
+<tr>
+<td>艺术创作</td>
+<td>三维模型（Blender）</td>
+<td>不写代码</td>
+</tr>
+</tbody>
+</table>
+<p>而社区模拟器服务的载体包括：肌肉骨骼人、人形机器人、自动驾驶、无人机、水下机器人。</p>
+<p>这意味着<strong>艺术创作是三条线中唯一不需要编程能力的一条</strong>。使用 Blender 制作的模型、材质和动作，最终作为三维资产进入模拟器场景，成为另外两条线所依赖的素材。不会编程的同学同样可以参与社区开发，从这条线入手。</p>
+<h2 id="3-下载与安装">3. 下载与安装 <span id="install"></span></h2>
+<p>官方下载页：<a href="https://www.blender.org/download/">https://www.blender.org/download/</a></p>
+<p>国内网络下下载速度较慢时，可以使用高校或云厂商的镜像站，例如：</p>
+<ul>
+<li>清华大学 TUNA：<a href="https://mirrors.tuna.tsinghua.edu.cn/blender/">https://mirrors.tuna.tsinghua.edu.cn/blender/</a></li>
+<li>南京大学：<a href="https://mirror.nju.edu.cn/blender/">https://mirror.nju.edu.cn/blender/</a></li>
+<li>阿里云开源镜像站：<a href="https://mirrors.aliyun.com/blender/release/Blender4.5/">https://mirrors.aliyun.com/blender/release/Blender4.5/</a></li>
+</ul>
+<p>各平台的获取方式：</p>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>获取方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>官网 Installer（<code>.msi</code>，推荐）或 Portable（<code>.zip</code>，免安装）；也可从 Microsoft Store 或 Steam 安装</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>按芯片选择 Apple Silicon 或 Intel 版本，下载后拖入「应用程序」文件夹</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>官网压缩包解压即用；也可用包管理器安装，例如 <code>snap install blender --classic</code></td>
+</tr>
+</tbody>
+</table>
+<p>建议直接选择 <strong>LTS 版本</strong>：稳定性优先，且后续约两年的维护更新都能收到。下载页会同时列出最新正式版与 LTS 版本。</p>
+<p>首次启动时，Blender 会询问主题、键位方案和鼠标选择方式。<strong>建议全部保持默认</strong>，即使用 Blender 默认键位与左键选择。原因很实际：网上绝大多数教程都基于默认键位录制，改动之后照教程操作会出现“按了没反应”或“效果不一样”的情况，排查起来很费时间。</p>
+<p>安装包体积约 300–400 MB。解压或安装时<strong>建议使用纯英文路径</strong>（例如 <code>C:\Blender</code>），避免个别插件在中文路径下解析失败。</p>
+<h2 id="4-界面速览">4. 界面速览 <span id="ui"></span></h2>
+<p>首次打开 Blender，默认场景中包含一个立方体、一台摄像机和一盏灯光。界面按区域划分，整体布局如下：</p>
+<p><img alt="Blender 默认界面" src="../../img/blender_interface.png"/></p>
+<p><em>图 1：Blender 4.5.3 首次启动后的默认界面（中文界面）。图中各区域的名称与作用见下表。</em></p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>位置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D 视图（3D Viewport）</td>
+<td>中央最大区域</td>
+<td>查看、选择、移动和编辑物体，绝大多数操作在这里完成</td>
+</tr>
+<tr>
+<td>大纲视图（Outliner）</td>
+<td>右上角</td>
+<td>列出场景中的所有物体，找不到物体时来此处查找</td>
+</tr>
+<tr>
+<td>属性编辑器（Properties）</td>
+<td>右下角</td>
+<td>设置选中物体的材质、修改器，以及渲染参数</td>
+</tr>
+<tr>
+<td>时间轴（Timeline）</td>
+<td>底部</td>
+<td>播放动画、设置关键帧，只做静帧模型时可以暂时忽略</td>
+</tr>
+</tbody>
+</table>
+<p>顶部还有一排工作区标签，如 Layout（布局）、Modeling（建模）、Sculpting（雕刻）、Shading（着色）、Animation（动画）、Rendering（渲染）等，用于切换不同任务下的界面布局。入门阶段主要使用 Layout 和 Modeling。</p>
+<p>每个区域都可以拖动边框改变大小，界面不会被写死。</p>
+<h2 id="5-基本操作">5. 基本操作 <span id="shortcut"></span></h2>
+<h3 id="51-用鼠标换视角">5.1 用鼠标换视角</h3>
+<p>打开软件后第一件事，是学会怎么看你的模型：</p>
+<p><img alt="按住鼠标中键拖动即可旋转视角" src="../../img/blender_orbit.gif"/></p>
+<p><em>图 2（动图）：按住鼠标中键拖动，视角会绕模型转动。</em></p>
+<p>Blender 的操作高度依赖快捷键，初学时记住下面这些即可完成大部分浏览和调整：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>快捷键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旋转视角</td>
+<td>按住鼠标中键拖动</td>
+</tr>
+<tr>
+<td>平移视角</td>
+<td><code>Shift</code> + 鼠标中键拖动</td>
+</tr>
+<tr>
+<td>缩放视角</td>
+<td>滚轮</td>
+</tr>
+<tr>
+<td>添加物体</td>
+<td><code>Shift</code> + <code>A</code></td>
+</tr>
+<tr>
+<td>移动 / 旋转 / 缩放</td>
+<td><code>G</code> / <code>R</code> / <code>S</code></td>
+</tr>
+<tr>
+<td>沿指定轴移动</td>
+<td><code>G</code>，然后按 <code>X</code> / <code>Y</code> / <code>Z</code></td>
+</tr>
+<tr>
+<td>切换编辑模式</td>
+<td><code>Tab</code></td>
+</tr>
+<tr>
+<td>删除选中物体</td>
+<td><code>X</code></td>
+</tr>
+<tr>
+<td>框选</td>
+<td><code>B</code></td>
+</tr>
+</tbody>
+</table>
+<p>一个对初学者很有用的细节：<code>G</code>、<code>R</code>、<code>S</code> 之后按 <code>X</code> / <code>Y</code> / <code>Z</code> 可以锁定轴向，此时再直接输入数字就能精确位移；按 <code>Esc</code> 或右键可以取消本次操作。<strong>先把 <code>G</code> / <code>R</code> / <code>S</code> 加轴向这一组练熟</strong>，后面调模型位置会顺畅很多。</p>
+<h3 id="52-认清方向并快速切到标准视图">5.2 认清方向，并快速切到标准视图</h3>
+<p>三维空间里最容易迷路的就是方向。视图中的坐标轴以颜色区分方向：X 轴为红色（左右），Y 轴为绿色（前后），Z 轴为蓝色（上下）。这个方向约定与主流三维软件一致，后面调整模型朝向时会反复用到。</p>
+<p>除了记颜色，还可以用数字小键盘直接跳到标准角度，省下大量拖鼠标的时间：</p>
+<p><img alt="按下数字小键盘 1 / 3 / 7 得到的三个标准视图" src="../../img/blender_views.png"/></p>
+<p><em>图 3：依次按下数字小键盘的 1、3、7，分别得到前视图（正视）、右视图和顶视图。</em></p>
+<p>需要说明的是，这套数字键位于<strong>键盘右侧的数字小键盘</strong>上；只有主键盘区数字键的笔记本，可以在「Edit → Preferences → Input」中勾选「Emulate Numpad（模拟小键盘）」来替代。</p>
+<blockquote>
+<p><strong>注意：</strong> 勾选该选项后，主键盘区的数字键 <code>1</code> <code>2</code> <code>3</code> 会被占用为视角切换键，<strong>不再用于编辑模式下的“顶点 / 边 / 面”选择模式切换</strong>。如果之后发现按 <code>1</code> <code>2</code> <code>3</code> 无法切换选择模式，就是这个设置导致的。需要切换选择模式时，可以临时关闭该选项，或者直接用鼠标点击 3D 视图左上角的“顶点/边/面”图标进行切换。</p>
+</blockquote>
+<h2 id="6-从-blender-到模拟器">6. 从 Blender 到模拟器 <span id="export"></span></h2>
+<p>本节给出最小可用流程，更完整的模型接入规范会在社区的模型类任务中进一步展开。</p>
+<p><img alt="从建模到导入模拟器的四个步骤" src="../../img/blender_export_flow.png"/></p>
+<p><em>图 4：从建模到导入模拟器的四个步骤，以及导出前需要检查的三项。</em></p>
+<p>在「File → Export」中可以看到 Blender 支持的导出格式，常用的是：</p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>扩展名</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FBX</td>
+<td><code>.fbx</code></td>
+<td>主流游戏引擎的原生支持格式，包含网格、材质、骨骼与动画。本项目模拟器基于虚幻引擎，导入自定义模型时<strong>优先使用该格式</strong></td>
+</tr>
+<tr>
+<td>glTF 2.0</td>
+<td><code>.glb</code> / <code>.gltf</code></td>
+<td>开放的实时传输格式，文件体积小，适合跨引擎交换与网页展示</td>
+</tr>
+<tr>
+<td>OBJ</td>
+<td><code>.obj</code></td>
+<td>通用性强，但只包含几何与 UV 信息，不含骨骼与动画</td>
+</tr>
+</tbody>
+</table>
+<p>导出前建议确认三点：</p>
+<ol>
+<li><strong>应用物体的缩放与旋转</strong>（选中物体后 <code>Ctrl</code> + <code>A</code>），否则导入引擎后尺寸和朝向可能与预期不符，这也是导出后“模型变形”最常见的原因；</li>
+<li><strong>确认场景单位与目标引擎一致</strong>，避免模型整体过大或过小；</li>
+<li><strong>确认模型朝向</strong>：不同软件的正向轴约定不同（Blender 默认 Z 轴向上，部分引擎为 Y 轴向上），导出设置中通常有相应的轴向选项，导入后偏差较大时优先检查这一项。</li>
+</ol>
+<h3 id="只导出需要的模型">只导出需要的模型</h3>
+<p>默认场景里还有摄像机和灯光，制作过程中也可能留下参考物体。导出单个资产时，可以按下面的顺序操作：</p>
+<ol>
+<li>先将工程保存为 <code>.blend</code> 文件，保留后续编辑所需的内容。</li>
+<li>在物体模式下选中要交付的物体。带骨骼的模型需要同时选中网格和对应骨架，避免只导出模型外形。</li>
+<li>打开「File → Export → FBX」，在导出选项的「Include → Limit to」中勾选「Selected Objects」，将范围限制为选中的物体。这个选项用于普通导出，不适用于批量导出。</li>
+<li>导出后，在一个空场景中重新导入，检查物体数量、尺寸和朝向，确认没有混入摄像机、灯光或参考物体，再到目标引擎中核对效果。</li>
+</ol>
+<p>FBX 用于交付模型，<code>.blend</code> 用于继续编辑，两者建议一并保留。选项的具体说明可查看 <a href="https://docs.blender.org/manual/zh-hans/4.4/addons/import_export/scene_fbx.html">Blender 官方 FBX 手册</a>。</p>
+<h3 id="交付前检查外部贴图">交付前检查外部贴图</h3>
+<p><code>.blend</code> 文件可能只是引用电脑上的图片路径。模型在本机正常，换电脑后出现粉色材质或贴图缺失时，应先检查这些外部文件，而不是重新制作材质。</p>
+<ol>
+<li>在「File → External Data → Report Missing Files」中检查缺失文件。若路径已变，用「Find Missing Files」选择实际的素材目录，再检查一次。</li>
+<li>需要把贴图随工程保存时，选择「File → External Data → Pack Resources」，完成后保存 <code>.blend</code>。并非所有外部资源都能打包，视频、缓存等资源应另行整理。</li>
+<li>如果采用独立素材目录交付，将贴图放在工程目录内，再使用「Make All Paths Relative」并保存，保持工程与素材的相对目录关系。</li>
+<li>在另一目录或另一台电脑上打开交付文件，切到材质预览，确认贴图能够读取。导出 FBX 后也应在目标引擎检查材质；<code>.blend</code> 内打包成功不等于导出文件已包含全部贴图。</li>
+</ol>
+<p>参考：<a href="https://docs.blender.org/manual/en/4.5/files/blend/packed_data.html">Blender 外部资源与打包说明</a>。</p>
+<p>社区文档站为 <a href="https://openhutb.github.io/">https://openhutb.github.io/</a>，模型接入模拟器的具体流程以该站对应项目的说明为准；遇到问题可以在相关仓库的 Issues 页面提出。</p>
+<h2 id="7-学习资源">7. 学习资源 <span id="learn"></span></h2>
+<ul>
+<li>Blender 官方手册（含简体中文）：<a href="https://docs.blender.org/manual/zh-hans/">https://docs.blender.org/manual/zh-hans/</a></li>
+<li>Blender 官方教程页：<a href="https://www.blender.org/support/tutorials/">https://www.blender.org/support/tutorials/</a></li>
+<li>Blender Studio 官方基础培训（免费，持续更新）：<a href="https://studio.blender.org/training/">https://studio.blender.org/training/</a></li>
+</ul>
+<p>学习建议：不必系统看完整套课程。先用默认场景里的立方体把「旋转视角、移动物体、切到编辑模式改形状」这几件事做完一遍，再带着具体目标去查对应章节，效率更高。</p>
+<h2 id="8-常见问题">8. 常见问题 <span id="faq"></span></h2>
+<p><strong>界面是英文的，怎么改成中文？</strong></p>
+<p>依次进入「Edit → Preferences → Interface → Translation」，Language 选择「Simplified Chinese（简体中文）」。建议同时勾选 Tooltips，使鼠标悬停提示也显示中文。</p>
+<p><strong>笔记本没有鼠标中键，怎么旋转视角？</strong></p>
+<p>在「Edit → Preferences → Input」中勾选「Emulate 3 Button Mouse」，之后用 <code>Alt</code> + 左键拖动代替中键。</p>
+<p><strong>笔记本没有数字小键盘，怎么切标准视图？</strong></p>
+<p>同样在「Edit → Preferences → Input」中勾选「Emulate Numpad」，主键盘区的数字键即可当作小键盘使用。</p>
+<p><strong>Blender 对电脑配置要求高吗？</strong></p>
+<p>建模与视图操作对配置要求不高，普通笔记本即可流畅使用；渲染、物理模拟等环节对显卡和内存要求较高。入门阶段完全不必担心配置问题。</p>
+<p><strong><code>.blend</code> 文件用高版本保存后，低版本打不开怎么办？</strong></p>
+<p>Blender 的工程文件通常不向下兼容，用新版本保存的文件无法在旧版本中打开。团队协作时建议统一版本，或改用 FBX / glTF 等中间格式传递。</p>
+<p><strong>导出后模型变了形，或者尺寸不对？</strong></p>
+<p>优先检查是否漏了「应用缩放与旋转」（<code>Ctrl</code> + <code>A</code>），这是导出问题中最常见的原因；其次检查导出时的轴向设置。</p>
+<hr/>
+<p>遇到本文没有覆盖的问题，可以在相关仓库的 <a href="https://github.com/OpenHUTB/hutb/issues">Issues 页面</a> 提问，或参考社区的<a href="../../community/ask_question/">提问技巧</a>。</p>
+<blockquote>
+<p>说明：本文配图（图 1 至图 4）中，图 1 至图 3 取自 Blender 4.5.3 的中文界面（图 2 为动图，图 3 为三张视图的拼合），图 4 为流程示意图。</p>
+</blockquote>
+<hr/>
+<blockquote>
+<p>本页最近一次修改：2026-12-04 · Dame-time-0034 · 提交 <a href="https://github.com/OpenHUTB/.github/commit/d6c6547"><code>d6c6547</code></a></p>
+</blockquote></div>
+</div>
+</div><footer>
+<div aria-label="Footer Navigation" class="rst-footer-buttons" role="navigation">
+<a class="btn btn-neutral float-left" href="../tools/" title="开源工具列表"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+<a class="btn btn-neutral float-right" href="../markdown2anything/" title="Markdown 一键发布到社交平台">Next <span class="icon icon-circle-arrow-right"></span></a>
+</div>
+<hr>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</hr></footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a class="fa fa-github" href="https://github.com/OpenHUTB/.github" style="color: #fcfcfc"> GitHub</a>
+</span>
+<span><a href="../tools/" style="color: #fcfcfc">« Previous</a></span>
+<span><a href="../markdown2anything/" style="color: #fcfcfc">Next »</a></span>
+</span>
+</div>
+<script src="../../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "../..";</script>
+<script src="../../js/theme_extra.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>

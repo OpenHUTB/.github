@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://openhutb.github.io/.github/contribute/engine_cicd/" rel="canonical"/>
+<link href="../../img/favicon.ico" rel="shortcut icon"/>
+<title>Engine CI/CD 配置与复现 - 社区介绍</title>
+<link href="../../css/theme.css" rel="stylesheet"/>
+<link href="../../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "Engine CI/CD \u914d\u7f6e\u4e0e\u590d\u73b0";
+        var mkdocs_page_input_path = "contribute/engine_cicd.md";
+        var mkdocs_page_url = "/.github/contribute/engine_cicd/";
+      </script>
+<!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../.."> 社区介绍
+        </a><div role="search">
+<form action="../../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/">模拟器简介</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING/">贡献指南</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">贡献相关</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../submit/">文档修改指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../codespace/">基于浏览器的贡献指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dev/sign_up/">注册 Github 账号</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dev/vscode_push/">使用 VScode 推送代码</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pycharm-tutorial/">PyCharm 教程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../resolve_conflict/">使用 TortoiseGit 解决冲突</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dev/merge_commit/">合并提交</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dev/vm_disk/">给 Ubuntu 虚拟机硬盘扩容</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../note/">注意事项</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../video_editing/">视频制作流程</a>
+</li>
+<li class="toctree-l1 current"><a class="reference internal current" href="./">Engine CI/CD 配置与复现</a>
+<ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="#1-流水线包含什么">1. 流水线包含什么</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#2-准备一台自托管机器">2. 准备一台自托管机器</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#21-机器要求">2.1 机器要求</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#22-安装-linux-编译依赖">2.2 安装 Linux 编译依赖</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#23-注册-github-actions-runner">2.3 注册 GitHub Actions Runner</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#24-准备私有依赖与-sdk-缓存">2.4 准备私有依赖与 SDK 缓存</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#3-linux-工作流逐步说明">3. Linux 工作流逐步说明</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#31-触发与并发">3.1 触发与并发</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#32-关键步骤">3.2 关键步骤</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#33-自动化测试">3.3 自动化测试</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#4-windows-工作流">4. Windows 工作流</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#5-c-文档工作流">5. C++ 文档工作流</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#6-怎么验证配置可用">6. 怎么验证配置可用</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#7-我们踩过的坑">7. 我们踩过的坑</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#8-复现清单">8. 复现清单</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/code-of-conduct/">社区行为准则</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/find_author/">查找文档作者与源码</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">开发环境</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../env/env_conf/">搭建自定义开发环境</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../env/wsl/">wsl 安装与配置和卸载</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../remote/rustdesk_tailscale/">远程办公</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">工具与资源</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/tools/">开源工具列表</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/blender/">三维建模软件 Blender 介绍</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/markdown2anything/">Markdown 一键发布到社交平台</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/Minecraft%20Java%20Edition%20Downgrade%20Guide/">Java 版 Minecraft 回退旧版本指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/filee_official_guide/">Filee 文件格式转换工具</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/video/">视频制作</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/internet/">访问加速</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/python/">Python 论文绘图脚本</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">学习与论文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/paper_tips/">论文写作技巧</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/bib_reference_guide/">Latex文献引用编译办法</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/undergraduate/">本科毕业设计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/avf/">论文成果：AVF-BEL 视听融合</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/architecture/">社区组织形式</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ask_question/">提问技巧</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://openhutb.github.io/git/?locale=zh_CN">Git 教程</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Markdown教程</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../..">社区介绍</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href="../.."></a></li>
+<li class="breadcrumb-item">贡献相关</li>
+<li class="breadcrumb-item active">Engine CI/CD 配置与复现</li>
+<li class="wy-breadcrumbs-aside">
+<a class="icon icon-github" href="https://github.com/OpenHUTB/.github/edit/master/docs/contribute/engine_cicd.md"> Edit on GitHub</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="engine-cicd-配置与复现">Engine CI/CD 配置与复现</h1>
+<p>这份文档记录 OpenHUTB/engine 仓库当前实际在用的 CI/CD 配置。照着做，可以从一台空机器开始，复现出「提 PR 自动编译 → 跑自动化测试 → 打包 Installed Build → 发布 C++ 文档」的完整流程。</p>
+<blockquote>
+<p>配置已经通过 PR 合入主仓库：<code>OpenHUTB/engine#46</code>。文中命令与工作流文件一一对应，没有写没验证过的步骤。</p>
+</blockquote>
+<h2 id="1-流水线包含什么">1. 流水线包含什么</h2>
+<table>
+<thead>
+<tr>
+<th>工作流（文件在 <code>.github/workflows/</code> 下）</th>
+<th>触发</th>
+<th>运行机器</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hutb Linux CI/CD<br/><code>build_self_hosted_linux.yml</code></td>
+<td>PR / 手动</td>
+<td>自托管 Linux</td>
+<td>同步依赖 → 编译 → 自动化测试 → 打 Installed Build</td>
+</tr>
+<tr>
+<td>hutb Windows CI/CD<br/><code>build_self_hosted.yml</code></td>
+<td>PR / 手动</td>
+<td>自托管 Windows</td>
+<td><code>Build.bat</code> → <code>RunUAT.bat</code></td>
+</tr>
+<tr>
+<td>Engine C++ documentation<br/><code>doxygen.yml</code></td>
+<td>push</td>
+<td>GitHub 托管 Ubuntu</td>
+<td>Doxygen 生成并发布到 gh-pages</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../img/engine_ci/flow.png"><img alt="Engine CI/CD 全流程" src="../../img/engine_ci/flow.png"/></a></p>
+<h2 id="2-准备一台自托管机器">2. 准备一台自托管机器</h2>
+<p>引擎体积大、编译时间长，GitHub 托管机器扛不住，所以编译和测试都跑在自己的机器上。</p>
+<h3 id="21-机器要求">2.1 机器要求</h3>
+<ul>
+<li>Linux：Ubuntu 22.04，建议 8 核、32 GB 内存、200 GB 以上可用磁盘。</li>
+<li>Windows：Windows 10/11，安装 Visual Studio 2019（工作流里用到 <code>vcvars64.bat</code>），磁盘同样留足 200 GB。</li>
+<li>两台机器都要能访问 GitHub 和腾讯工蜂（依赖仓库）。</li>
+</ul>
+<h3 id="22-安装-linux-编译依赖">2.2 安装 Linux 编译依赖</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-add-repository<span class="w"> </span><span class="s2">"deb http://archive.ubuntu.com/ubuntu jammy main universe"</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>clang<span class="w"> </span>lld<span class="w"> </span>g++-12<span class="w"> </span>cmake<span class="w"> </span>ninja-build<span class="w"> </span>libvulkan1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span>python3-dev<span class="w"> </span>python3-pip<span class="w"> </span>libpng-dev<span class="w"> </span>libtiff5-dev<span class="w"> </span>libjpeg-dev<span class="w"> </span>tzdata<span class="w"> </span>sed<span class="w"> </span>curl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>unzip<span class="w"> </span>autoconf<span class="w"> </span>libtool<span class="w"> </span>rsync<span class="w"> </span>libxml2-dev<span class="w"> </span>git<span class="w"> </span>git-lfs<span class="w"> </span>xvfb
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/g++<span class="w"> </span>g++<span class="w"> </span>/usr/bin/g++-12<span class="w"> </span><span class="m">180</span>
+</code></pre></div>
+<p><code>xvfb</code> 用来给自动化测试提供虚拟显示，没有图形界面的服务器必须装。</p>
+<h3 id="23-注册-github-actions-runner">2.3 注册 GitHub Actions Runner</h3>
+<p>在仓库 <code>Settings → Actions → Runners → New self-hosted runner</code> 里拿到下载地址和 token，然后在目标机器上执行：</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>actions-runner<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>actions-runner
+curl<span class="w"> </span>-o<span class="w"> </span>actions-runner.tar.gz<span class="w"> </span>-L<span class="w"> </span>&lt;页面给出的下载地址&gt;
+tar<span class="w"> </span>xzf<span class="w"> </span>actions-runner.tar.gz
+./config.sh<span class="w"> </span>--url<span class="w"> </span>https://github.com/OpenHUTB/engine<span class="w"> </span>--token<span class="w"> </span>&lt;页面给出的<span class="w"> </span>token&gt;
+sudo<span class="w"> </span>./svc.sh<span class="w"> </span>install
+sudo<span class="w"> </span>./svc.sh<span class="w"> </span>start
+</code></pre></div>
+<p>Linux runner 保持默认标签 <code>self-hosted</code>、<code>Linux</code>、<code>X64</code>，与工作流里的 <code>runs-on: [self-hosted, Linux, X64]</code> 对应。</p>
+<p>Windows runner 工作流里写的是 <code>runs-on: self-hosted:windows</code>。注册时给 runner 加上同名标签；如果平台不允许这种标签，就把这一行改成 <code>runs-on: [self-hosted, Windows, X64]</code>，两边保持一致即可。</p>
+<h3 id="24-准备私有依赖与-sdk-缓存">2.4 准备私有依赖与 SDK 缓存</h3>
+<ul>
+<li>依赖仓库：<code>git.code.tencent.com/OpenHUTB/ue4-gitdeps.git</code>，需要访问令牌。令牌应放在仓库 Secrets 里（例如 <code>GIT_CODE</code>），不要写进工作流文件。当前配置为了直观直接写在 <code>env</code> 中，建议迁移到 Secrets。</li>
+<li>SDK 缓存：把预下载好的 UE4 SDK 压缩包放到 runner 用户的 <code>~/ue-cache/</code> 目录。工作流会把它复制到 <code>.git/ue4-sdks/</code>，绕开 <code>cdn.unrealengine.com</code> 的单连接限速，避免每次运行都重下几个 GB。</li>
+</ul>
+<h2 id="3-linux-工作流逐步说明">3. Linux 工作流逐步说明</h2>
+<h3 id="31-触发与并发">3.1 触发与并发</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">on</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pull_request</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">workflow_dispatch</span><span class="p">:</span>
+<span class="nt">concurrency</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ github.workflow }}-${{ github.ref }}</span>
+<span class="w">  </span><span class="nt">cancel-in-progress</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<p><code>workflow_dispatch</code> 让调试时可以手动跑，不必反复 push；<code>concurrency</code> 保证同一个 PR 只保留最新一次运行，否则自托管机器上很容易堆起四五个排队任务。</p>
+<h3 id="32-关键步骤">3.2 关键步骤</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做什么</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关闭 git hooks</td>
+<td><code>git config --local core.hooksPath /dev/null</code></td>
+<td>仓库的 post-checkout hook 会调用没有执行权限的 <code>GitDependencies.sh</code>，导致 checkout 直接失败</td>
+</tr>
+<tr>
+<td>Checkout</td>
+<td><code>actions/checkout@v5</code>，<code>fetch-depth: 0</code>，<code>clean: false</code></td>
+<td>保留上次下载的依赖，不用每次重来</td>
+</tr>
+<tr>
+<td>恢复 SDK 缓存</td>
+<td>把 <code>~/ue-cache/*.tar.gz</code> 复制到 <code>.git/ue4-sdks/</code></td>
+<td>避开 CDN 限速</td>
+</tr>
+<tr>
+<td>补执行权限</td>
+<td>对 <code>*.sh</code>、<code>Engine/Binaries</code>、<code>Engine/Extras</code>、第三方 Linux 二进制执行 <code>chmod +x</code></td>
+<td>仓库从 Windows 提交，Linux 下的执行权限丢了</td>
+</tr>
+<tr>
+<td>清理空文件</td>
+<td>删除 0 字节的 <code>.ue4dependencies</code></td>
+<td>空文件会让 GitDependencies 报 <code>There is an error in XML document (0, 0)</code></td>
+</tr>
+<tr>
+<td>同步依赖</td>
+<td><code>GitDependencies.sh --dry-run --exclude=Licenses --exclude=registry</code>，再 <code>./Setup.sh --exclude=...</code></td>
+<td>见下方「为什么要排除」</td>
+</tr>
+<tr>
+<td>生成工程</td>
+<td><code>./GenerateProjectFiles.sh</code></td>
+<td>生成 Makefile</td>
+</tr>
+<tr>
+<td>编译</td>
+<td><code>./Engine/Build/BatchFiles/Linux/Build.sh UE4Editor Linux Development</code></td>
+<td>对应 Windows 的 MSBuild</td>
+</tr>
+<tr>
+<td>自动化测试</td>
+<td>启动编辑器执行 <code>Automation RunTests</code></td>
+<td>见 3.3</td>
+</tr>
+<tr>
+<td>解析报告</td>
+<td>读 <code>Saved/Automation/Reports/index.json</code> 判定成败</td>
+<td>编辑器测试失败时进程仍返回 0</td>
+</tr>
+<tr>
+<td>打包</td>
+<td><code>RunUAT.sh BuildGraph -script=Engine/Build/InstalledEngineBuild.xml</code></td>
+<td>产出 Linux Installed Build</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么要排除 <code>Licenses</code> 和 <code>registry</code></strong>（<code>--exclude</code> 是官方参数，按目录名匹配）：</p>
+<ol>
+<li><code>Engine/Source/ThirdParty/Licenses/Avid_DNxHD_v2.5.2.37_License.pdf</code> 在依赖清单里有、仓库里没有，只能从 Epic CDN 拉，匿名请求被拒绝（403）。</li>
+<li><code>Engine/Binaries/ThirdParty/Mono/Linux/etc/mono/registry/last-btime</code> 会被 Mono 运行时改写，GitDependencies 认为文件被修改后要重新下载，但该对象不在本地缓存。</li>
+</ol>
+<p>两者都与编译无关，排除后同步可以稳定通过。同步前先跑一次 <code>--dry-run</code>，日志里能看清还有没有别的缺失项。</p>
+<h3 id="33-自动化测试">3.3 自动化测试</h3>
+<p>工作流会在临时目录生成一个只启用测试插件的工程：</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"FileVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"Modules"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"Plugins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EditorTests"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RuntimeTests"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>然后用虚拟显示启动编辑器：</p>
+<div class="highlight"><pre><span></span><code>xvfb-run<span class="w"> </span>-a<span class="w"> </span>-s<span class="w"> </span><span class="s2">"-screen 0 1024x768x24"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./Engine/Binaries/Linux/UE4Editor<span class="w"> </span>AutomationTest.uproject<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-ExecCmds<span class="o">=</span><span class="s2">"Automation RunTests </span><span class="nv">$TEST_FILTER</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-unattended<span class="w"> </span>-nopause<span class="w"> </span>-nullrhi<span class="w"> </span>-nosound<span class="w"> </span>-log<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-TESTEXIT<span class="o">=</span><span class="s2">"Automation Test Queue Empty"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-ReportExportPath<span class="o">=</span><span class="s2">"</span><span class="nv">$GITHUB_WORKSPACE</span><span class="s2">/Saved/Automation/Reports"</span>
+</code></pre></div>
+<p><code>TEST_FILTER</code> 默认跑 <code>CString</code>、<code>PathViews</code>、<code>Algos</code>、<code>AsciiSet</code>、<code>Timespan</code>、<code>DateTime</code>、<code>EditConditionParser</code> 这些轻量测试，手动触发时可以改。</p>
+<p>编辑器退出后必须解析 <code>index.json</code>：<code>failed</code> 或 <code>notRun</code> 不为 0、或者 <code>succeeded</code> 为 0，都判定失败。报告通过 artifact 上传，失败时直接看里面哪条用例没通过。</p>
+<p>默认 <code>TEST_FILTER</code> 实测跑出 21 条用例（<code>EditConditionParser</code> 8 条、<code>PathViews</code> 7 条、<code>CString</code> 1 条、<code>DateTime</code> 2 条、<code>Algos</code> / <code>AsciiSet</code> / <code>Timespan</code> 各 1 条），全部 <code>Success</code>。</p>
+<p>实测耗时（run <code>42990667575</code>，全量构建）：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>依赖同步 + 生成工程 + 编译</td>
+<td>33 分钟</td>
+</tr>
+<tr>
+<td>自动化测试</td>
+<td>19 秒</td>
+</tr>
+<tr>
+<td>解析报告 + 上传 artifact</td>
+<td>4 秒</td>
+</tr>
+<tr>
+<td>打包 Installed Build</td>
+<td>67 分钟</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>100 分钟</td>
+</tr>
+</tbody>
+</table>
+<p>依赖与编译产物被 <code>clean-after-action</code> 清理后，下一次是全量；增量运行时总耗时降到 35–50 分钟，但 <code>install</code> 仍占大头。</p>
+<p>2026-11-15 在同一台 runner 主机上按本文步骤再复现一次，各步骤返回码都是 0：编译 30.6 分钟（UBT <code>Total execution time: 1838.42 seconds</code>）、自动化测试 20 秒（21 条用例全部 <code>Success</code>）、打包 61 分钟（<code>BUILD SUCCESSFUL</code>），合计 96 分钟。</p>
+<h2 id="4-windows-工作流">4. Windows 工作流</h2>
+<p>Windows 侧尽量复用仓库自带的脚本：</p>
+<ol>
+<li><strong>Checkout 设 <code>continue-on-error: true</code>。</strong> post-checkout hook 会同步约 11.6 GB 依赖，同步完成后可能返回非 0，日志里表现为 <code>git.exe failed with exit code 1</code>。</li>
+<li><strong>加一步 <code>Verify checkout</code>。</strong> 检查 <code>.git</code> 存在、<code>git rev-parse --verify HEAD</code> 能通过，确认工作区可用再继续。</li>
+<li><code>call Build.bat --git-code &lt;token&gt;</code> 编译。</li>
+<li><code>call RunUAT.bat</code> 打包。</li>
+<li>结束后清理，最后删除 <code>.git</code> 目录，避免依赖缓存把磁盘占满。</li>
+</ol>
+<p>实测耗时：Windows 两次成功运行分别是 128 分钟和 357 分钟（约 2–6 小时），比 Linux 慢很多，所以更要靠 <code>concurrency</code> 控制排队。</p>
+<h2 id="5-c-文档工作流">5. C++ 文档工作流</h2>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mattnotmitt/doxygen-action@v1.9.5</span>
+<span class="w">  </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enable-latex</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deploy</span>
+<span class="w">  </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">github.repository == 'OpenHUTB/engine'</span>
+<span class="w">  </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">peaceiris/actions-gh-pages@v4</span>
+<span class="w">  </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">github_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.GITHUB_TOKEN }}</span>
+<span class="w">    </span><span class="nt">publish_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./Doxygen/html/</span>
+</code></pre></div>
+<p>关键在 <code>if</code>：fork 仓库里的 <code>GITHUB_TOKEN</code> 是只读的，推 <code>gh-pages</code> 必然 403。加上仓库判断后，fork 只构建、不发布，失败邮件也就没有了。这个条件加上后，手动触发验证过：构建通过，Deploy 显示 skipped。</p>
+<h2 id="6-怎么验证配置可用">6. 怎么验证配置可用</h2>
+<ol>
+<li>打开 <code>Actions</code>，选对应工作流，点 <code>Run workflow</code>；Linux 可以填 <code>test_filter</code>。手动触发要求对该仓库有写权限，fork 提交的 PR 只能由主仓库维护者触发（用 API 触发时权限不足会返回 <code>403 Must have admin rights to Repository.</code>）。</li>
+<li>跟日志看关键节点：checkout 成功；<code>Setup.sh</code> 结束输出 <code>Setup successful.</code>（干净工作区里 <code>Engine/Binaries/DotNET/UnrealBuildTool.exe</code> 此时还打印「仍不存在」，它由下一步编译时生成，不影响流程）；<code>Build.sh</code> 打印 <code>Running command : Engine/Binaries/DotNET/UnrealBuildTool.exe UE4Editor Linux Development</code>，结束时给出 <code>Total execution time</code>；自动化测试在日志末尾给出通过/失败统计。</li>
+<li>跑完确认 artifact 里有 <code>automation-report</code>，Linux 还要确认 <code>Make Installed Build Linux</code> 成功。</li>
+<li>失败时先看第一个报红的步骤，不要从后往前猜。</li>
+</ol>
+<p>调试期建议只用 <code>workflow_dispatch</code> 手动触发，不要在每次 push 时都跑，否则几小时的构建会占满机器。</p>
+<h2 id="7-我们踩过的坑">7. 我们踩过的坑</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>依赖同步打印 SUCCESS 但没下东西</td>
+<td><code>Setup.sh --force</code> 的参数被 GitDependencies 归一化成 <code>-force</code>，直接忽略</td>
+<td>不加 <code>--force</code>，直接调 <code>GitDependencies.sh</code> 或 <code>Setup.sh</code></td>
+</tr>
+<tr>
+<td><code>There is an error in XML document (0, 0)</code></td>
+<td>上次运行留下 0 字节 <code>.ue4dependencies</code></td>
+<td>同步前删除空文件，不要用 <code>touch</code> 占位</td>
+</tr>
+<tr>
+<td><code>Failed to download ... 403</code></td>
+<td>依赖清单里的 License PDF 仓库中没有</td>
+<td><code>--exclude=Licenses</code></td>
+</tr>
+<tr>
+<td>每次都重新下载 Mono 文件</td>
+<td><code>registry/last-btime</code> 被运行时改写</td>
+<td><code>--exclude=registry</code></td>
+</tr>
+<tr>
+<td>checkout 报 <code>exit code 1</code>（Windows）</td>
+<td>post-checkout hook 返回值异常</td>
+<td><code>continue-on-error</code> + <code>Verify checkout</code></td>
+</tr>
+<tr>
+<td>fork 里 Deploy 报 403</td>
+<td>fork 的 token 只读</td>
+<td><code>if: github.repository == 'OpenHUTB/engine'</code></td>
+</tr>
+<tr>
+<td>四五个运行同时排队</td>
+<td>自托管机器单次构建数小时</td>
+<td><code>concurrency</code> + <code>cancel-in-progress: true</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-复现清单">8. 复现清单</h2>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>完成标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runner 在线</td>
+<td>仓库 Settings → Actions → Runners 显示 Idle</td>
+</tr>
+<tr>
+<td>编译依赖</td>
+<td><code>g++-12</code>、<code>cmake</code>、<code>ninja</code>、<code>xvfb-run</code> 都能直接执行</td>
+</tr>
+<tr>
+<td>私有依赖</td>
+<td>工作流能 clone <code>ue4-gitdeps</code> 并完成 <code>git lfs pull</code></td>
+</tr>
+<tr>
+<td>SDK 缓存</td>
+<td><code>~/ue-cache/</code> 有压缩包，运行日志能看到复制到 <code>.git/ue4-sdks</code></td>
+</tr>
+<tr>
+<td>编译</td>
+<td>日志出现 <code>Build.sh UE4Editor Linux Development</code> 成功</td>
+</tr>
+<tr>
+<td>测试</td>
+<td><code>Saved/Automation/Reports/index.json</code> 中 <code>failed</code>、<code>notRun</code> 为 0</td>
+</tr>
+<tr>
+<td>打包</td>
+<td><code>Make Installed Build Linux</code> 目标成功</td>
+</tr>
+<tr>
+<td>文档</td>
+<td>push 后 gh-pages 更新，fork 中 Deploy 为 skipped</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<blockquote>
+<p>本页最近一次修改：2026-12-04 · Dame-time-0034 · 提交 <a href="https://github.com/OpenHUTB/.github/commit/d6c6547"><code>d6c6547</code></a></p>
+</blockquote></div>
+</div>
+</div><footer>
+<div aria-label="Footer Navigation" class="rst-footer-buttons" role="navigation">
+<a class="btn btn-neutral float-left" href="../video_editing/" title="视频制作流程"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+<a class="btn btn-neutral float-right" href="../../community/code-of-conduct/" title="社区行为准则">Next <span class="icon icon-circle-arrow-right"></span></a>
+</div>
+<hr>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</hr></footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a class="fa fa-github" href="https://github.com/OpenHUTB/.github" style="color: #fcfcfc"> GitHub</a>
+</span>
+<span><a href="../video_editing/" style="color: #fcfcfc">« Previous</a></span>
+<span><a href="../../community/code-of-conduct/" style="color: #fcfcfc">Next »</a></span>
+</span>
+</div>
+<script src="../../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "../..";</script>
+<script src="../../js/theme_extra.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>

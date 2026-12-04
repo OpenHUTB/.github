@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://openhutb.github.io/.github/contribute/dev/vscode_push/" rel="canonical"/>
+<link href="../../../img/favicon.ico" rel="shortcut icon"/>
+<title>使用 VScode 推送代码 - 社区介绍</title>
+<link href="../../../css/theme.css" rel="stylesheet"/>
+<link href="../../../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "\u4f7f\u7528 VScode \u63a8\u9001\u4ee3\u7801";
+        var mkdocs_page_input_path = "contribute/dev/vscode_push.md";
+        var mkdocs_page_url = "/.github/contribute/dev/vscode_push/";
+      </script>
+<!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../../.."> 社区介绍
+        </a><div role="search">
+<form action="../../../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../..">首页</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulator/">模拟器简介</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../CONTRIBUTING/">贡献指南</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">贡献相关</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../submit/">文档修改指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../codespace/">基于浏览器的贡献指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../sign_up/">注册 Github 账号</a>
+</li>
+<li class="toctree-l1 current"><a class="reference internal current" href="./">使用 VScode 推送代码</a>
+<ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="#一环境准备安装-gitwindows">一、环境准备：安装 Git（Windows）</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#1-下载-git">1. 下载 Git</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#2-安装要点">2. 安装要点</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#3-配置-git-用户名与邮箱必须设置否则提交报错">3. 配置 Git 用户名与邮箱（必须设置，否则提交报错）</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#4-验证-git-是否装好">4. 验证 Git 是否装好</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#二vs-code-安装windows">二、VS Code 安装（Windows）</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#1-下载安装包">1. 下载安装包</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#2-安装步骤">2. 安装步骤</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#3-安装必要插件">3. 安装必要插件</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#三前置说明">三、前置说明</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#四准备仓库">四、准备仓库</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#五在-vs-code-内修改文件">五、在 VS Code 内修改文件</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#六提交改动两种方式任选其一">六、提交改动（两种方式任选其一）</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#方式-avscode-图形界面推荐新手">方式 A：VSCode 图形界面（推荐新手）</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#方式-b终端命令">方式 B：终端命令</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#七推送到远程-github-仓库">七、推送到远程 GitHub 仓库</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#方式-a-vscode-图形界面">方式 A VSCode 图形界面</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#方式-b-终端命令">方式 B 终端命令</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#八提交-prpull-request">八、提交 PR（Pull Request）</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#九常见踩坑">九、常见踩坑</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#十主仓库更新后同步当前工作分支">十、主仓库更新后同步当前工作分支</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#1-确认工作分支">1. 确认工作分支</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#2-配置并核对主仓库地址">2. 配置并核对主仓库地址</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#3-获取并合并更新">3. 获取并合并更新</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#十一推送失败时先确认分支关系">十一、推送失败时先确认分支关系</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../pycharm-tutorial/">PyCharm 教程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../resolve_conflict/">使用 TortoiseGit 解决冲突</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../merge_commit/">合并提交</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../vm_disk/">给 Ubuntu 虚拟机硬盘扩容</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../note/">注意事项</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../video_editing/">视频制作流程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../engine_cicd/">Engine CI/CD 配置与复现</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/code-of-conduct/">社区行为准则</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/find_author/">查找文档作者与源码</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">开发环境</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../env/env_conf/">搭建自定义开发环境</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../env/wsl/">wsl 安装与配置和卸载</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../remote/rustdesk_tailscale/">远程办公</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">工具与资源</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools/tools/">开源工具列表</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools/blender/">三维建模软件 Blender 介绍</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools/markdown2anything/">Markdown 一键发布到社交平台</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools/Minecraft%20Java%20Edition%20Downgrade%20Guide/">Java 版 Minecraft 回退旧版本指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools/filee_official_guide/">Filee 文件格式转换工具</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools/video/">视频制作</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools/internet/">访问加速</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/python/">Python 论文绘图脚本</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">学习与论文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../paper/paper_tips/">论文写作技巧</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../paper/bib_reference_guide/">Latex文献引用编译办法</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../paper/undergraduate/">本科毕业设计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../paper/avf/">论文成果：AVF-BEL 视听融合</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/architecture/">社区组织形式</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ask_question/">提问技巧</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://openhutb.github.io/git/?locale=zh_CN">Git 教程</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Markdown教程</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../../..">社区介绍</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href="../../.."></a></li>
+<li class="breadcrumb-item">贡献相关</li>
+<li class="breadcrumb-item active">使用 VScode 推送代码</li>
+<li class="wy-breadcrumbs-aside">
+<a class="icon icon-github" href="https://github.com/OpenHUTB/.github/edit/master/docs/contribute/dev/vscode_push.md"> Edit on GitHub</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="vs-code-安装--使用-vscode-推送代码git-提交--push-完整教程">VS Code 安装 + 使用 VSCode 推送代码（Git 提交 + Push 完整教程）</h1>
+<div class="toc">
+<ul>
+<li><a href="#vs-code-%E5%AE%89%E8%A3%85--%E4%BD%BF%E7%94%A8-vscode-%E6%8E%A8%E9%80%81%E4%BB%A3%E7%A0%81git-%E6%8F%90%E4%BA%A4--push-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B">VS Code 安装 + 使用 VSCode 推送代码（Git 提交 + Push 完整教程）</a><ul>
+<li><a href="#%E4%B8%80%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87%E5%AE%89%E8%A3%85-gitwindows">一、环境准备：安装 Git（Windows）</a><ul>
+<li><a href="#1-%E4%B8%8B%E8%BD%BD-git">1. 下载 Git</a></li>
+<li><a href="#2-%E5%AE%89%E8%A3%85%E8%A6%81%E7%82%B9">2. 安装要点</a></li>
+<li><a href="#3-%E9%85%8D%E7%BD%AE-git-%E7%94%A8%E6%88%B7%E5%90%8D%E4%B8%8E%E9%82%AE%E7%AE%B1%E5%BF%85%E9%A1%BB%E8%AE%BE%E7%BD%AE%E5%90%A6%E5%88%99%E6%8F%90%E4%BA%A4%E6%8A%A5%E9%94%99">3. 配置 Git 用户名与邮箱（必须设置，否则提交报错）</a></li>
+<li><a href="#4-%E9%AA%8C%E8%AF%81-git-%E6%98%AF%E5%90%A6%E8%A3%85%E5%A5%BD">4. 验证 Git 是否装好</a></li>
+</ul>
+</li>
+<li><a href="#%E4%BA%8Cvs-code-%E5%AE%89%E8%A3%85windows">二、VS Code 安装（Windows）</a><ul>
+<li><a href="#1-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85">1. 下载安装包</a></li>
+<li><a href="#2-%E5%AE%89%E8%A3%85%E6%AD%A5%E9%AA%A4">2. 安装步骤</a></li>
+<li><a href="#3-%E5%AE%89%E8%A3%85%E5%BF%85%E8%A6%81%E6%8F%92%E4%BB%B6">3. 安装必要插件</a></li>
+</ul>
+</li>
+<li><a href="#%E4%B8%89%E5%89%8D%E7%BD%AE%E8%AF%B4%E6%98%8E">三、前置说明</a></li>
+<li><a href="#%E5%9B%9B%E5%87%86%E5%A4%87%E4%BB%93%E5%BA%93">四、准备仓库</a></li>
+<li><a href="#%E4%BA%94%E5%9C%A8-vs-code-%E5%86%85%E4%BF%AE%E6%94%B9%E6%96%87%E4%BB%B6">五、在 VS Code 内修改文件</a></li>
+<li><a href="#%E5%85%AD%E6%8F%90%E4%BA%A4%E6%94%B9%E5%8A%A8%E4%B8%A4%E7%A7%8D%E6%96%B9%E5%BC%8F%E4%BB%BB%E9%80%89%E5%85%B6%E4%B8%80">六、提交改动（两种方式任选其一）</a><ul>
+<li><a href="#%E6%96%B9%E5%BC%8F-avscode-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%E6%8E%A8%E8%8D%90%E6%96%B0%E6%89%8B">方式 A：VSCode 图形界面（推荐新手）</a></li>
+<li><a href="#%E6%96%B9%E5%BC%8F-b%E7%BB%88%E7%AB%AF%E5%91%BD%E4%BB%A4">方式 B：终端命令</a></li>
+</ul>
+</li>
+<li><a href="#%E4%B8%83%E6%8E%A8%E9%80%81%E5%88%B0%E8%BF%9C%E7%A8%8B-github-%E4%BB%93%E5%BA%93">七、推送到远程 GitHub 仓库</a><ul>
+<li><a href="#%E6%96%B9%E5%BC%8F-a-vscode-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2">方式 A VSCode 图形界面</a></li>
+<li><a href="#%E6%96%B9%E5%BC%8F-b-%E7%BB%88%E7%AB%AF%E5%91%BD%E4%BB%A4">方式 B 终端命令</a></li>
+</ul>
+</li>
+<li><a href="#%E5%85%AB%E6%8F%90%E4%BA%A4-prpull-request">八、提交 PR（Pull Request）</a></li>
+<li><a href="#%E4%B9%9D%E5%B8%B8%E8%A7%81%E8%B8%A9%E5%9D%91">九、常见踩坑</a></li>
+<li><a href="#%E5%8D%81%E4%B8%BB%E4%BB%93%E5%BA%93%E6%9B%B4%E6%96%B0%E5%90%8E%E5%90%8C%E6%AD%A5%E5%BD%93%E5%89%8D%E5%B7%A5%E4%BD%9C%E5%88%86%E6%94%AF">十、主仓库更新后同步当前工作分支</a><ul>
+<li><a href="#1-%E7%A1%AE%E8%AE%A4%E5%B7%A5%E4%BD%9C%E5%88%86%E6%94%AF">1. 确认工作分支</a></li>
+<li><a href="#2-%E9%85%8D%E7%BD%AE%E5%B9%B6%E6%A0%B8%E5%AF%B9%E4%B8%BB%E4%BB%93%E5%BA%93%E5%9C%B0%E5%9D%80">2. 配置并核对主仓库地址</a></li>
+<li><a href="#3-%E8%8E%B7%E5%8F%96%E5%B9%B6%E5%90%88%E5%B9%B6%E6%9B%B4%E6%96%B0">3. 获取并合并更新</a></li>
+</ul>
+</li>
+<li><a href="#%E5%8D%81%E4%B8%80%E6%8E%A8%E9%80%81%E5%A4%B1%E8%B4%A5%E6%97%B6%E5%85%88%E7%A1%AE%E8%AE%A4%E5%88%86%E6%94%AF%E5%85%B3%E7%B3%BB">十一、推送失败时先确认分支关系</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="一环境准备安装-gitwindows">一、环境准备：安装 Git（Windows）</h2>
+<blockquote>
+<p>VS Code 本身不带 Git，必须先装 Git，才能提交推送代码。</p>
+</blockquote>
+<h3 id="1-下载-git">1. 下载 Git</h3>
+<p>官网地址：<a href="https://git-scm.com/download/win">https://git-scm.com/download/win</a>
+下载 Windows 版本安装包。</p>
+<h3 id="2-安装要点">2. 安装要点</h3>
+<p>1.&gt; 双击打开安装包，按向导逐步点击下一步。进入调整 <code>\</code>PATH`<code>的页面时，请选择</code>`Git from the command line and also from 3rd-party software``（关键选项：将 Git 添加至系统环境变量）。
+2. 其余选项保持默认，直接下一步完成安装。</p>
+<h3 id="3-配置-git-用户名与邮箱必须设置否则提交报错">3. 配置 Git 用户名与邮箱（必须设置，否则提交报错）</h3>
+<p>Git 的 <code>user.name</code> 和 <code>user.email</code> 用于标记提交作者，不是 GitHub 登录凭据。<code>user.name</code> 可以使用自己的显示名；邮箱应使用 GitHub 账号已验证的邮箱，或在 GitHub「Settings → Emails」中提供的完整 <code>noreply</code> 地址。不要把密码或访问令牌填入这两个配置项。</p>
+<p>只为当前项目设置时，在仓库目录打开 PowerShell，执行：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"你的显示名"</span>
+git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"你的已验证邮箱或完整 noreply 地址"</span>
+git<span class="w"> </span>config<span class="w"> </span>--show-origin<span class="w"> </span>--get<span class="w"> </span>user.name
+git<span class="w"> </span>config<span class="w"> </span>--show-origin<span class="w"> </span>--get<span class="w"> </span>user.email
+</code></pre></div>
+<p><code>--show-origin</code> 会显示配置来自哪个文件，便于发现当前仓库是否覆盖了全局配置。多账号共用电脑时，先核对当前仓库的这两项，再提交。</p>
+<p>如果希望所有本地仓库共用默认身份，可以使用下面的全局配置；已有仓库级配置会优先于它：
+</p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"你的显示名"</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"你的已验证邮箱或完整 noreply 地址"</span>
+</code></pre></div>
+<p>身份配置只影响后续新建的提交，不会自动改写已有提交，也不会赋予远程仓库的推送权限。参考 <a href="https://docs.github.com/zh/get-started/git-basics/setting-your-username-in-git">GitHub：设置 Git 用户名</a> 和 <a href="https://docs.github.com/zh/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">设置提交邮箱</a>。</p>
+<h3 id="4-验证-git-是否装好">4. 验证 Git 是否装好</h3>
+<p>打开 PowerShell，输入：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>--version
+</code></pre></div>
+<p>输出版本号即代表安装成功。</p>
+<h2 id="二vs-code-安装windows">二、VS Code 安装（Windows）</h2>
+<h3 id="1-下载安装包">1. 下载安装包</h3>
+<p>访问官网：<a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a>
+点击页面蓝色的 <strong>Download for Windows</strong>，下载 Windows 安装程序。</p>
+<blockquote>
+<p>提示：优先官网下载，不要从第三方软件站下载，避免捆绑软件。</p>
+</blockquote>
+<h3 id="2-安装步骤">2. 安装步骤</h3>
+<ol>
+<li>双击下载好的 <code>.exe</code> 安装包，同意许可协议，点击下一步</li>
+<li>选择安装位置（建议不要放在 C 盘很深的中文路径）</li>
+<li>
+<p><strong>勾选这几个选项（非常重要）</strong></p>
+</li>
+<li>
+<p>✅ 添加到 PATH（环境变量）</p>
+</li>
+<li>✅ 在资源管理器右键菜单中，通过 Code 打开</li>
+<li>
+<p>✅ 将 Code 注册为受支持文件的编辑器</p>
+</li>
+<li>
+<p>一路下一步，点击安装。</p>
+</li>
+</ol>
+<h3 id="3-安装必要插件">3. 安装必要插件</h3>
+<p>打开 VS Code，左侧扩展栏（方块图标），搜索并安装：</p>
+<ol>
+<li>Chinese (Simplified) Language Pack —— 中文语言包（可选，适合不习惯英文界面）</li>
+</ol>
+<h2 id="三前置说明">三、前置说明</h2>
+<p>本教程演示：在 VS Code 内完成 Git 提交、推送到 GitHub 的完整流程，适用于 OpenHUTB 文档仓库贡献。</p>
+<blockquote>
+<p>⚠️ 重要规范：<strong>不要直接在 master 主分支修改，所有改动新建独立分支操作</strong>
+创建分支的方法
+</p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>你的分支名
+</code></pre></div>
+检查自己所在分支的方法
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>branch
+</code></pre></div>
+输出的所有分支里前面带 <code>*</code> 的就是目前所在分支
+</blockquote>
+<p>更换分支的方法
+</p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>你要选择的分支
+</code></pre></div>
+建立分支修改文档的好处是不会污染本地仓库
+<h2 id="四准备仓库">四、准备仓库</h2>
+<ol>
+<li>把仓库克隆到本地
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>仓库地址
+</code></pre></div></li>
+<li>VS Code 打开仓库文件夹</li>
+<li>新建工作分支（终端执行）
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>你的分支名
+</code></pre></div></li>
+</ol>
+<h2 id="五在-vs-code-内修改文件">五、在 VS Code 内修改文件</h2>
+<p>编辑你的 Markdown / 代码文件，修改完成记得 <code>Ctrl+S</code> 保存。</p>
+<h2 id="六提交改动两种方式任选其一">六、提交改动（两种方式任选其一）</h2>
+<h3 id="方式-avscode-图形界面推荐新手">方式 A：VSCode 图形界面（推荐新手）</h3>
+<ol>
+<li>左侧点击【源代码管理】图标（分支圆圈图标）</li>
+<li>在「更改」列表，找到修改的文件，点文件旁边 <code>+</code>，暂存更改</li>
+<li>在上方输入提交信息，简单写清楚本次修改内容</li>
+<li>点击【提交】</li>
+</ol>
+<h3 id="方式-b终端命令">方式 B：终端命令</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 添加改动文件</span>
+git<span class="w"> </span>add<span class="w"> </span>文件名
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># 提交，引号内写本次改动描述</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"新增 VSCode 推送教程"</span>
+</code></pre></div>
+<h2 id="七推送到远程-github-仓库">七、推送到远程 GitHub 仓库</h2>
+<h3 id="方式-a-vscode-图形界面">方式 A VSCode 图形界面</h3>
+<p>首次推送新分支时，在「源代码管理」中点击 <strong>Publish Branch（发布分支）</strong>。如果出现远程仓库选择框，选择 <code>origin</code>。分支发布后，可以使用 <strong>Push（推送）</strong> 更新远程分支。</p>
+<h3 id="方式-b-终端命令">方式 B 终端命令</h3>
+<p></p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>你的分支名
+</code></pre></div>
+用 <code>git branch --show-current</code> 查看实际分支名并替换示例中的名称。<code>-u</code> 会把本地分支关联到 <code>origin</code> 的同名分支，之后可以直接运行 <code>git push</code>。用 <code>git branch -vv</code> 可以核对分支的跟踪关系。
+<h2 id="八提交-prpull-request">八、提交 PR（Pull Request）</h2>
+<p>推送成功后，打开仓库 GitHub 网页</p>
+<ol>
+<li>页面弹出 <code>Compare &amp; pull request</code>，点击</li>
+<li>填写 PR 标题和描述，说明本次改动内容</li>
+<li>点击 <code>Create pull request</code> 创建 PR</li>
+<li>等待维护人员审核，审核通过合并，内容就正式上线网站</li>
+</ol>
+<h2 id="九常见踩坑">九、常见踩坑</h2>
+<ol>
+<li>VS Code 找不到 Git：Git 未安装，或者安装时没有勾选添加到 PATH 环境变量</li>
+<li>提交报错缺少身份：没有配置 user.name 和 user.email</li>
+<li>推送失败：网络问题，或者仓库权限不足；确认分支名称正确</li>
+<li>mkdocs 网页找不到页面：检查 mkdocs.yml 的路径和 md 文件位置完全匹配</li>
+<li>代码冲突：多人同时修改同一文件会出现冲突，解决冲突后再提交</li>
+</ol>
+<h2 id="十主仓库更新后同步当前工作分支">十、主仓库更新后同步当前工作分支</h2>
+<p>在已经克隆的个人 Fork 中，先确认当前工作分支；以下以 <code>你的分支名</code> 为例。先提交需要保留的修改，或用 <code>git stash</code> 暂存到一边，再进行同步；只运行 <code>git add</code> 还没有保存成一次提交。</p>
+<h3 id="1-确认工作分支">1. 确认工作分支</h3>
+<p>切换到需要更新的工作分支，确认没有尚未处理的本地修改：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>你的分支名
+git<span class="w"> </span>status
+</code></pre></div>
+<h3 id="2-配置并核对主仓库地址">2. 配置并核对主仓库地址</h3>
+<p><code>origin</code> 应指向自己的 Fork，<code>upstream</code> 应指向原来的 OpenHUTB 仓库：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>-v
+</code></pre></div>
+<p>如果列表里还没有 <code>upstream</code>，只在首次配置时执行一次：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>upstream<span class="w"> </span>https://github.com/OpenHUTB/.github.git
+</code></pre></div>
+<p>随后检查实际地址：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>get-url<span class="w"> </span>upstream
+</code></pre></div>
+<p>本例应输出 <code>https://github.com/OpenHUTB/.github.git</code>。如果提示 <code>remote upstream already exists</code>，说明名称已存在，先检查地址；地址确实指错仓库时，才用 <code>git remote set-url upstream https://github.com/OpenHUTB/.github.git</code> 修正。</p>
+<h3 id="3-获取并合并更新">3. 获取并合并更新</h3>
+<p>获取主仓库更新，再合入当前工作分支：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>fetch<span class="w"> </span>upstream<span class="w"> </span>master
+git<span class="w"> </span>merge<span class="w"> </span>upstream/master
+</code></pre></div>
+<p><code>fetch</code> 只下载更新，<code>merge</code> 才会把主仓库的 <code>master</code> 合入当前工作分支。若出现冲突，在 VS Code 中检查冲突标记，保留需要的内容并保存文件；然后只暂存已解决的文件，并完成合并提交：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>路径/已解决的文件.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"合并主仓库更新并解决冲突"</span>
+</code></pre></div>
+<p>没有冲突时，Git 会直接完成合并，无需再运行上述 <code>git add</code> 和 <code>git commit</code>。最后确认工作区状态，并推送当前工作分支，随后在原有 PR 中查看更新：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>status
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>你的分支名
+</code></pre></div>
+<h2 id="十一推送失败时先确认分支关系">十一、推送失败时先确认分支关系</h2>
+<p>当 <code>git push</code> 被拒绝时，不要直接重复推送，可以先按下面顺序检查：</p>
+<ol>
+<li>运行 <code>git branch --show-current</code> 确认当前分支。</li>
+<li>运行 <code>git status</code> 查看是否有未提交文件，并确认工作区状态。</li>
+<li>运行 <code>git remote -v</code> 核对推送目标是否为自己的 fork。</li>
+<li>如果远程已有新提交，先获取更新并处理差异，再重新推送。</li>
+<li>推送成功后，在 GitHub 的分支页面核对最新提交和改动文件。</li>
+</ol>
+<p>这些检查可以区分分支选错、远程地址错误和远程分支已更新等不同情况。
+远程地址的查看和修改可参考 <a href="https://git-scm.com/docs/git-remote">Git remote 文档</a>。</p>
+<hr/>
+<blockquote>
+<p>本页最近一次修改：2026-12-04 · Dame-time-0034 · 提交 <a href="https://github.com/OpenHUTB/.github/commit/d6c6547"><code>d6c6547</code></a></p>
+</blockquote></div>
+</div>
+</div><footer>
+<div aria-label="Footer Navigation" class="rst-footer-buttons" role="navigation">
+<a class="btn btn-neutral float-left" href="../sign_up/" title="注册 Github 账号"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+<a class="btn btn-neutral float-right" href="../../pycharm-tutorial/" title="PyCharm 教程">Next <span class="icon icon-circle-arrow-right"></span></a>
+</div>
+<hr>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</hr></footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a class="fa fa-github" href="https://github.com/OpenHUTB/.github" style="color: #fcfcfc"> GitHub</a>
+</span>
+<span><a href="../sign_up/" style="color: #fcfcfc">« Previous</a></span>
+<span><a href="../../pycharm-tutorial/" style="color: #fcfcfc">Next »</a></span>
+</span>
+</div>
+<script src="../../../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "../../..";</script>
+<script src="../../../js/theme_extra.js"></script>
+<script src="../../../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../../../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>

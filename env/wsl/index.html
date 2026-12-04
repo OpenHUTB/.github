@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://openhutb.github.io/.github/env/wsl/" rel="canonical"/>
+<link href="../../img/favicon.ico" rel="shortcut icon"/>
+<title>wsl 安装与配置和卸载 - 社区介绍</title>
+<link href="../../css/theme.css" rel="stylesheet"/>
+<link href="../../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "wsl \u5b89\u88c5\u4e0e\u914d\u7f6e\u548c\u5378\u8f7d";
+        var mkdocs_page_input_path = "env/wsl.md";
+        var mkdocs_page_url = "/.github/env/wsl/";
+      </script>
+<!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../.."> 社区介绍
+        </a><div role="search">
+<form action="../../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/">模拟器简介</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING/">贡献指南</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">贡献相关</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/submit/">文档修改指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/codespace/">基于浏览器的贡献指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/sign_up/">注册 Github 账号</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/vscode_push/">使用 VScode 推送代码</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/pycharm-tutorial/">PyCharm 教程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/resolve_conflict/">使用 TortoiseGit 解决冲突</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/merge_commit/">合并提交</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/vm_disk/">给 Ubuntu 虚拟机硬盘扩容</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/note/">注意事项</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/video_editing/">视频制作流程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/engine_cicd/">Engine CI/CD 配置与复现</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/code-of-conduct/">社区行为准则</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/find_author/">查找文档作者与源码</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">开发环境</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../env_conf/">搭建自定义开发环境</a>
+</li>
+<li class="toctree-l1 current"><a class="reference internal current" href="./">wsl 安装与配置和卸载</a>
+<ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="#1-一键安装推荐">1. 一键安装（推荐）</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#2-删除-wsl">2. 删除 WSL</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#1-备份需要保留的发行版">1. 备份需要保留的发行版</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#2-彻底清除-wsl">2. 彻底清除 WSL</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#安装后核对发行版状态">安装后核对发行版状态</a>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../remote/rustdesk_tailscale/">远程办公</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">工具与资源</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/tools/">开源工具列表</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/blender/">三维建模软件 Blender 介绍</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/markdown2anything/">Markdown 一键发布到社交平台</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/Minecraft%20Java%20Edition%20Downgrade%20Guide/">Java 版 Minecraft 回退旧版本指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/filee_official_guide/">Filee 文件格式转换工具</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/video/">视频制作</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/internet/">访问加速</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/python/">Python 论文绘图脚本</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">学习与论文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/paper_tips/">论文写作技巧</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/bib_reference_guide/">Latex文献引用编译办法</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/undergraduate/">本科毕业设计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/avf/">论文成果：AVF-BEL 视听融合</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/architecture/">社区组织形式</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ask_question/">提问技巧</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://openhutb.github.io/git/?locale=zh_CN">Git 教程</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Markdown教程</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../..">社区介绍</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href="../.."></a></li>
+<li class="breadcrumb-item">开发环境</li>
+<li class="breadcrumb-item active">wsl 安装与配置和卸载</li>
+<li class="wy-breadcrumbs-aside">
+<a class="icon icon-github" href="https://github.com/OpenHUTB/.github/edit/master/docs/env/wsl.md"> Edit on GitHub</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="安装-wslubuntu-2004">安装 WSL（Ubuntu 20.04）</h1>
+<h2 id="1-一键安装推荐">1. 一键安装（推荐）</h2>
+<p>前提：Windows 10 版本 2004+ 或 Windows 11。</p>
+<p>打开「控制面板 → 程序 → 启用或关闭 Windows 功能」，勾选「适用于 Linux 的 Windows 子系统」和「虚拟机平台」两项，点击「确定」，完成后按提示重启电脑。 
+    <img alt="图片" src="../../img/wmx001.png"/></p>
+<p>打开命令行窗口：按 <code>Win+R</code>，输入 <code>cmd</code> 后回车。</p>
+<p>执行安装命令</p>
+<p></p><div class="highlight"><pre><span></span><code><span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Ubuntu</span><span class="p">-</span><span class="n">20</span><span class="p">.</span><span class="n">04</span>
+</code></pre></div>
+其中 <code>Ubuntu-20.04</code> 里的 <code>20.04</code> 是发行版版本号，可按需替换；该命令需要下载并安装完整系统，耗时较长。
+<p>说明：Ubuntu 20.04 LTS 的标准安全维护已于 2025 年 5 月结束。新安装建议使用仍在标准支持期内的 LTS（例如 22.04 或 24.04）；如果课程或软件明确要求 20.04，可以继续使用，但标准软件源不再提供常规安全更新，需要时可通过 Ubuntu Pro 获取扩展维护。版本支持周期见 <a href="https://ubuntu.com/about/release-cycle">https://ubuntu.com/about/release-cycle</a>。</p>
+<p>设置 Linux 用户名和密码。</p>
+<p>注意：密码输入时终端不显示任何字符，输入完成后直接按回车即可。</p>
+<p>安装后更新软件源</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</code></pre></div>
+<h2 id="2-删除-wsl">2. 删除 WSL</h2>
+<h3 id="1-备份需要保留的发行版">1. 备份需要保留的发行版</h3>
+<p><code>wsl --unregister</code> 会永久删除指定发行版中的文件、软件和设置。只是暂时不用时，可以先用 <code>wsl --terminate 发行版名</code> 停止它；需要清除环境时，先备份再注销。</p>
+<p>以下命令在 Windows PowerShell 中执行。先用 <code>wsl --list --verbose</code> 查看准确名称，下面以 <code>Ubuntu-20.04</code> 为例：</p>
+<p><strong>注意</strong>：<code>D:\WSL-Backup</code> 仅为示例路径，请替换成你想要存放备份的目录。</p>
+<div class="highlight"><pre><span></span><code><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-terminate</span> <span class="n">Ubuntu</span><span class="p">-</span><span class="n">20</span><span class="p">.</span><span class="n">04</span>
+<span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="s1">'D:\WSL-Backup'</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span><span class="p">-</span><span class="n">20</span><span class="p">.</span><span class="n">04</span> <span class="s1">'D:\WSL-Backup\Ubuntu-20.04.tar'</span>
+</code></pre></div>
+<p>确认导出命令成功结束，再检查备份文件不是空文件。备份路径应放在原发行版之外，并按电脑上的实际盘符修改：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-Item</span> <span class="n">-LiteralPath</span> <span class="s1">'D:\WSL-Backup\Ubuntu-20.04.tar'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">FullName</span><span class="p">,</span> <span class="n">Length</span>
+</code></pre></div>
+<p>重要环境可先导入成另一个名称，验证能启动并查看需要保留的文件。为新副本选择尚未使用的发行版名称和空目录，并预留足够空间：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="s1">'D:\WSL\Ubuntu-Backup'</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu-Backup</span> <span class="s1">'D:\WSL\Ubuntu-Backup'</span> <span class="s1">'D:\WSL-Backup\Ubuntu-20.04.tar'</span> <span class="p">-</span><span class="n">-version</span> <span class="n">2</span>
+<span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu-Backup</span>
+</code></pre></div>
+<p>进入后核对 <code>/home</code> 中的项目、配置和数据，完成检查后输入 <code>exit</code> 返回 PowerShell。导入的发行版通常默认以 <code>root</code> 登录，不代表原用户的文件丢失；恢复默认用户的方法见<a href="https://learn.microsoft.com/zh-cn/windows/wsl/use-custom-distro#add-wsl-specific-components-like-a-default-user">微软的导入说明</a>。</p>
+<h3 id="2-彻底清除-wsl">2. 彻底清除 WSL</h3>
+<p>确认所需文件已有可用备份后，再逐个注销实际要删除的发行版。名称应来自 <code>wsl --list --verbose</code>，不要照抄其他机器的名称：</p>
+<div class="highlight"><pre><span></span><code><span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="p">&lt;</span><span class="n">发行版名</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>第二步：卸载 WSL 组件</p>
+<p></p><div class="highlight"><pre><span></span><code><span class="n">wsl</span> <span class="p">-</span><span class="n">-uninstall</span>
+</code></pre></div>
+注意：wsl --uninstall 需要 Microsoft Store 版 WSL 2.0 及以上。如果提示没有该命令，可在「设置 → 应用 → 安装的应用」中先卸载对应的 Linux 发行版，再卸载「适用于 Linux 的 Windows 子系统」组件，然后重启电脑。
+<p>备份、恢复和注销命令可参考<a href="https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands">微软 WSL 基本命令</a>。</p>
+<h2 id="安装后核对发行版状态">安装后核对发行版状态</h2>
+<p>在 Windows PowerShell 或命令提示符中查看已安装的发行版及其 WSL 版本：</p>
+<div class="highlight"><pre><span></span><code><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-status</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-version</span>
+</code></pre></div>
+<p>在列表中确认目标发行版名称，并查看 <code>VERSION</code> 列。若项目需要 WSL 2，而发行版显示为 1，可先备份重要文件，再按需转换：</p>
+<div class="highlight"><pre><span></span><code><span class="n">wsl</span> <span class="p">-</span><span class="n">-set-version</span> <span class="n">Ubuntu</span><span class="p">-</span><span class="n">20</span><span class="p">.</span><span class="n">04</span> <span class="n">2</span>
+</code></pre></div>
+<p><code>wsl --update</code> 更新 WSL 组件；进入 Ubuntu 后运行 <code>sudo apt update &amp;&amp; sudo apt upgrade</code> 更新 Linux 软件包。这两项更新针对不同部分。更多命令见<a href="https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands">微软 WSL 基本命令</a>。</p>
+<hr/>
+<blockquote>
+<p>本页最近一次修改：2026-12-04 · Dame-time-0034 · 提交 <a href="https://github.com/OpenHUTB/.github/commit/d6c6547"><code>d6c6547</code></a></p>
+</blockquote></div>
+</div>
+</div><footer>
+<div aria-label="Footer Navigation" class="rst-footer-buttons" role="navigation">
+<a class="btn btn-neutral float-left" href="../env_conf/" title="搭建自定义开发环境"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+<a class="btn btn-neutral float-right" href="../../remote/rustdesk_tailscale/" title="远程办公">Next <span class="icon icon-circle-arrow-right"></span></a>
+</div>
+<hr>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</hr></footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a class="fa fa-github" href="https://github.com/OpenHUTB/.github" style="color: #fcfcfc"> GitHub</a>
+</span>
+<span><a href="../env_conf/" style="color: #fcfcfc">« Previous</a></span>
+<span><a href="../../remote/rustdesk_tailscale/" style="color: #fcfcfc">Next »</a></span>
+</span>
+</div>
+<script src="../../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "../..";</script>
+<script src="../../js/theme_extra.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>
