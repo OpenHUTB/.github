@@ -147,24 +147,24 @@ ssh <服务器用户名>@100.x.x.x
 | 主机名 | `yxkj-4U-GPU-Server` |
 | 系统 | Ubuntu 24.04 LTS |
 | 登录用户 | `yxkj` |
-| 内网固定 IP | `172.21.200.11` |
-| Tailscale IP | `100.121.12.79` |
+| 内网 IP | 使用内网分配的地址（不在文档中公开） |
+| Tailscale IP | 在 Tailscale 后台的设备列表查看 |
 
 !!! 注意
-    `127.21.200.11` 是错误写法。`127.0.0.1` 是回环地址，`127.21.200.11` 不能用于访问服务器；请使用上表中的 `172.21.200.11` 或 Tailscale IP。
+    本文档不记录服务器的具体 IP。请使用实际的内网地址，或到 [Tailscale 后台](https://console.tailscale.com/admin/machines) 查看设备列表中该主机的 Tailscale IP。
 
 ### 连接方式
 
 密码登录已关闭，必须使用密钥：
 
 ```bash
-ssh -i ~/.ssh/id_rsa yxkj@100.121.12.79
+ssh -i ~/.ssh/id_rsa yxkj@<Tailscale IP>
 ```
 
 在校园内网中也可以使用固定 IP：
 
 ```bash
-ssh -i ~/.ssh/id_rsa yxkj@172.21.200.11
+ssh -i ~/.ssh/id_rsa yxkj@<内网 IP>
 ```
 
 ### SSH 配置
