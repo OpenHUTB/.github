@@ -9,9 +9,13 @@
 
 合并视频和背景文件 [Descanso_pecy.ogg](../video/Descanso_pecy.ogg) <!-- 德斯坎索 -->
 ```bat
-ffmpeg -i "record.mp4" -i "Descanso_pecy.ogg" -vcodec copy -acodec copy output.mp4
+curl -fsSL -o Descanso_pecy.ogg https://github.com/OpenHUTB/.github/raw/refs/heads/master/docs/img/audio/Descanso_pecy.ogg
+rem ffmpeg -i "record.mp4" -i "Descanso_pecy.ogg" -vcodec copy -acodec copy output.mp4
 rem 解决 Twitter(X) 、抖音上传视频出现的不兼容问题
 ffmpeg -i "record.mp4" -i "Descanso_pecy.ogg" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k output.mp4
+rem 视频截取：output.mp4 从 0 秒开始到 63秒保存下来：
+```shell
+ffmpeg -ss 00:00:00 -i output.mp4 -t 63 -c copy upload.mp4
 ```
 
 关键改动说明
@@ -69,7 +73,4 @@ ffmpeg -i input.mp4 -vn -c:a copy output.aac
 ffmpeg -i output.aac -ss 00:00:00 -t 149 -c copy music.aac
 ```
 
-**视频截取**：input.mp4 从 0 秒开始到 63秒保存下来：
-```shell
-ffmpeg -ss 00:00:00 -i input.mp4 -t 63 -c copy output.mp4
-```
+
