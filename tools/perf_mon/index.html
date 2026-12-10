@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://openhutb.github.io/.github/tools/perf_mon/" rel="canonical"/>
+<link href="../../img/favicon.ico" rel="shortcut icon"/>
+<title>使用性能监视器收集硬件资源使用记录 - 社区介绍</title>
+<link href="../../css/theme.css" rel="stylesheet"/>
+<link href="../../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "\u4f7f\u7528\u6027\u80fd\u76d1\u89c6\u5668\u6536\u96c6\u786c\u4ef6\u8d44\u6e90\u4f7f\u7528\u8bb0\u5f55";
+        var mkdocs_page_input_path = "tools/perf_mon.md";
+        var mkdocs_page_url = "/.github/tools/perf_mon/";
+      </script>
+<!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../.."> 社区介绍
+        </a><div role="search">
+<form action="../../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../simulator/">模拟器简介</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING/">贡献指南</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">贡献相关</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/submit/">文档修改指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/codespace/">基于浏览器的贡献指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/sign_up/">注册 Github 账号</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/vscode_push/">使用 VScode 推送代码</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/pycharm-tutorial/">PyCharm 教程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/resolve_conflict/">使用 TortoiseGit 解决冲突</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/merge_commit/">合并提交</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/dev/vm_disk/">给 Ubuntu 虚拟机硬盘扩容</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/note/">注意事项</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/video_editing/">视频制作流程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/engine_cicd/">Engine CI/CD 配置与复现</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/code-of-conduct/">社区行为准则</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/find_author/">查找文档作者与源码</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">开发环境</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../env/env_conf/">搭建自定义开发环境</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../env/wsl/">wsl 安装与配置和卸载</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../remote/rustdesk_tailscale/">远程办公</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">工具与资源</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tools/">开源工具列表</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../blender/">三维建模软件 Blender 介绍</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../markdown2anything/">Markdown 一键发布到社交平台</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Minecraft%20Java%20Edition%20Downgrade%20Guide/">Java 版 Minecraft 回退旧版本指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../filee_official_guide/">Filee 文件格式转换工具</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../video/">视频制作</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../internet/">访问加速</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../src/python/">Python 论文绘图脚本</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">学习与论文</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/paper_tips/">论文写作技巧</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/bib_reference_guide/">Latex文献引用编译办法</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/undergraduate/">本科毕业设计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../paper/avf/">论文成果：AVF-BEL 视听融合</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/architecture/">社区组织形式</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ask_question/">提问技巧</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://openhutb.github.io/git/?locale=zh_CN">Git 教程</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="" href="https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Markdown教程</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../..">社区介绍</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href="../.."></a></li>
+<li class="breadcrumb-item active">使用性能监视器收集硬件资源使用记录</li>
+<li class="wy-breadcrumbs-aside">
+<a class="icon icon-github" href="https://github.com/OpenHUTB/.github/edit/master/docs/tools/perf_mon.md"> Edit on GitHub</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="使用性能监视器收集硬件资源使用记录">使用性能监视器收集硬件资源使用记录</h1>
+<p>在进行开发和使用计算机的过程中，有时会碰到机器卡死的问题，如何找出原因成为一个亟需解决的问题。
+Windows 自带了一款 Perfmon(Performance Monitor) 性能监控工具，提供了图表化的系统性能实时监视器、性能日志和警报管理。通过添加性能计数器(Performance Counter)可以实现对 CPU、内存、网络、磁盘、进程等多类对象的上百个指标的监控，以帮助我们找出瓶颈的原因和出现的时间。</p>
+<h2 id="启动">启动</h2>
+<p>按 <code>Windows + R</code>后输入 <code>perfmon</code>，即可打开性能监视器。</p>
+<p><img alt="性能监视器" src="../../img/tools/perfmon.png"/></p>
+<p>点击“性能监视器”，在右窗格中单击右键，然后点击“添加计数器”。</p>
+<p><img alt="添加计数器" src="../../img/tools/add_monitor.png"/></p>
+<p>在“可用计数器”列表中，选择所需的性能指标计数器类别，以显示对应指标的监控图形，</p>
+<p><img alt="选择所需的性能指标" src="../../img/tools/add_category.png"/></p>
+<p>例如：</p>
+<ul>
+<li>
+<p>CPU：Processor -&gt; % Processor Time -&gt; _Total</p>
+</li>
+<li>
+<p>内存：Memory -&gt; Available MBytes 和 % Committed Bytes In Use</p>
+</li>
+<li>
+<p>磁盘：PhysicalDisk -&gt; % Disk Time -&gt; Total 和 Avg. Disk Queue Length</p>
+</li>
+<li>
+<p>网络：Network Interface -&gt; Bytes Total/sec -&gt; 选择你的网卡</p>
+</li>
+</ul>
+<p>然后点击“添加”--&gt;“确认”。指定数据文件的保存位置（默认在 C:\PerfLogs\），然后完成设置。</p>
+<h2 id="开始和停止记录">开始和停止记录</h2>
+<p>在“数据收集器”-&gt;“用户定义”下，找到刚才查顾念的数据集（这里显示的是 package），右键单击它，选择 “开始”，系统就会开始后台记录性能数据。</p>
+<p><img alt="" src="../../img/tools/start.png"/></p>
+<p>当想要结束记录时，回来右键单击它，选择 “停止”。</p>
+<p>然后点击“报告-&gt;用于定义-&gt;package”中找到新增加的条目，即可看到直观的性能变化数据。</p>
+<p><img alt="" src="../../img/tools/perfmon_result.png"/></p>
+<h2 id="参考">参考</h2>
+<ul>
+<li><a href="https://www.cnblogs.com/zhangwangvip/p/13731421.html">Windows自带性能监控工具Perfmon使用介绍</a></li>
+<li><a href="https://www.cnblogs.com/zhg1016/p/19218279">使用性能监视器，收集硬件使用记录、自定义CPU 内存 网卡等使用历史记录</a></li>
+</ul>
+<hr/>
+<blockquote>
+<p>本页最近一次修改：2026-12-10 · donghaiwang · 提交 <a href="https://github.com/OpenHUTB/.github/commit/1e8784e"><code>1e8784e</code></a></p>
+</blockquote></div>
+</div>
+</div><footer>
+<hr>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</hr></footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a class="fa fa-github" href="https://github.com/OpenHUTB/.github" style="color: #fcfcfc"> GitHub</a>
+</span>
+</span>
+</div>
+<script src="../../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "../..";</script>
+<script src="../../js/theme_extra.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>
