@@ -47,6 +47,8 @@ OpenHUTB 倡导开源协作精神，提供完备的学习资源。参与者可�
 
 - [PyCharm 使用教程](./contribute/pycharm-tutorial.md)
 
+- [优化：性能监视](./tools/perf_mon.md)
+
 
 ## 3. 问题 <span id="questions"></span>
 
