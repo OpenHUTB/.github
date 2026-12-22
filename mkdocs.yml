@@ -100,6 +100,7 @@ nav:
     - 视频制作: 'tools/video.md'
     - 访问加速: 'tools/internet.md'
     - Python 论文绘图脚本: 'src/python/README.md'
+    - 优化：性能监视: 'docs/tools/perf_mon.md'
 
 - 学习与论文:
     - 论文写作技巧: 'paper/paper_tips.md'
