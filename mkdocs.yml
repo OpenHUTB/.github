@@ -92,6 +92,7 @@ nav:
 
 - 工具与资源:
     - 开源工具列表: 'tools/tools.md'
+    - NAS搜索: 'tools/nas.md'
     - 三维建模软件 Blender 介绍: 'tools/blender.md'
     - Markdown 一键发布到社交平台: 'tools/markdown2anything.md'
     - Java 版 Minecraft 回退旧版本指南: 'tools/Minecraft Java Edition Downgrade Guide.md'
