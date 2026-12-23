@@ -80,6 +80,19 @@ $$
 | C | 89.2% | 14 毫秒 |
 
 B 超过了时延上限。A 和 C 都符合部署要求，A 的验证集准确率更高，因此选 A。实际使用中，换一台设备或调整时延上限，候选架构的排序和最终选择也可能随之变化。  
+  
+## Microsoft NNI 运行示例  
+**NNI Manager细节**  
+<img src="../../fig/nas_fig/nasfig1.png" alt="NNI manager总览" width="600"> 
+
+你可以在此处查看NNI在NAS搜索时每个网络构造的具体情况。
+
+**NNI Manager总览**
+<img src="../../fig/nas_fig/nasfig2.png" alt="NNI manager细节" width="600">  
+你可以在此处查看NNI在NAS搜索时的整体评分以及成功率等情况。  
+  
+## 简单的运行方法  
+如果你想自己动手快速实现的话，可以直接使用[我们的代码](https://github.com/OpenHUTB/bias/tree/hutb/NAS%20demo)
     
 ## 推荐的学习路径
 **课程**：https://www.bilibili.com/video/BV1gP4y1H7Rd/?spm_id_from=333.1387.favlist.content.click&vd_source=27ed035e66fd7e19c2872d6f44fe5cef  
