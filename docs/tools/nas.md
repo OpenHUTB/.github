@@ -83,12 +83,14 @@ B 超过了时延上限。A 和 C 都符合部署要求，A 的验证集准确�
   
 ## Microsoft NNI 运行示例  
 **NNI Manager细节**  
-<img src="../../fig/nas_fig/nasfig1.png" alt="NNI manager总览" width="600"> 
+![NNI Manager 细节](../img/nas/nasfig1.png)
 
 你可以在此处查看NNI在NAS搜索时每个网络构造的具体情况。
 
 **NNI Manager总览**
-<img src="../../fig/nas_fig/nasfig2.png" alt="NNI manager细节" width="600">  
+
+![NNI Manager 总览](../img/nas/nasfig2.png)
+
 你可以在此处查看NNI在NAS搜索时的整体评分以及成功率等情况。  
   
 ## 简单的运行方法  
