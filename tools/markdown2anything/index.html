@@ -105,7 +105,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#微信公众号">微信公众号</a>
 <ul>
-<li class="toctree-l3"><a class="reference internal" href="#自定义样式">自定义样式</a>
+<li class="toctree-l3"><a class="reference internal" href="#其他">其他</a>
 </li>
 </ul>
 </li>
@@ -201,10 +201,6 @@
 <p>包括但不仅限于与开源孪创所用技术和工具的开源新闻、开源项目介绍、<a href="https://openhutb.github.io/doc/">已有文档</a>整理、已有项目整理（<a href="https://openhutb.github.io/ros2/">ROS示例</a>、<a href="https://github.com/OpenHUTB/sim">毕业论文</a>、<a href="https://openhutb.github.io/doc/used_by/">地面载具示例</a> 、<a href="https://openhutb.github.io/air_doc/third/used_by/">空域载具示例</a>、<a href="https://openhutb.github.io/doc/pedestrian/humanoid/">具身人示例</a>、<a href="https://openhutb.github.io/nn/">神经网络示例</a>）等。</p>
 <p>其他内容包括：<a href="../video/">视频编辑</a>。</p>
 <h2 id="vs-code-操作流程">VS Code 操作流程</h2>
-<div class="admonition 注意">
-<p class="admonition-title">注意</p>
-<p>如果觉得安装 VS Code 太麻烦，可以使用<a href="https://openhutb.github.io/md2/">在线排版工具</a>。</p>
-</div>
 <ul>
 <li>
 <p>安装 <a href="https://code.visualstudio.com/download">VS Code</a>，并在右侧的<code>扩展</code>中安装 Markdown2Anything 插件</p>
@@ -224,46 +220,10 @@
 
 * 从微信公众号的“设置与开发”->“开发接口管理”->“微信开发者平台”->“我的业务与服务”->“公众号”->开发密钥->启用“AppSecret”
 -->
-<div class="admonition note">
-<p class="admonition-title">笔记</p>
-<ul>
-<li>
-<p>为了便于手机端阅读，正文字体大小设置为 17，小标题字体大小设置为 18。</p>
-</li>
-<li>
-<p>风格选“微信经典”。</p>
-</li>
-<li>
-<p>图片前不要用空行</p>
-</li>
-</ul>
-</div>
-<p>需要检查的格式内容包括：</p>
-<ul>
-<li>图片前后是否有多余的空行</li>
-<li>图注是否正常显示或重复显示</li>
-<li>如果公式格式混乱，改用截图</li>
-<li>出现超过 5MB 的 gif 动图一般会上传失败的现象，请使用 ScreenToGif “编辑-&gt; 减少帧数”、“图像 -&gt; 调整大小” 来压缩</li>
-<li>Python 代码的 class、def、return 等关键字后面是否出现：缺少空格、代码未正确对齐的情况</li>
-</ul>
-<p>需要检查的内容：</p>
-<ul>
-<li>文章需要包括一定图像和动图，不能全部是文字；</li>
-<li>必要的公式、核心代码、原理的说明；</li>
-<li>选填内容：在文章最后填写编辑和审核（如有）</li>
-<li>必填发表选项：作者（OpenHUTB 或 <a href="../../community/find_author/">github 用户名</a> 或真实姓名）、封面（最具代表性和吸引力）、摘要、原创声明（默认）、原文链接（一般为参考的文档在线地址）</li>
-<li>选填发表选项：合集</li>
-<li>文字、图片等内容不能有任何 AI 的风格和痕迹</li>
-</ul>
-<p>确认检查完成后，选中除了第一行标题外的所有内容，复制到微信公众号的草稿的正文部分。</p>
-<p>发表过程：</p>
-<ul>
-<li>设置定时发表：设置为离编辑完成最近的有群发通知的某一天发表，时间段选择 7:50-8:50、11:50-12:50、18:00-19:00、21:00-22:00 中的随机时刻。</li>
-<li>将预览链接等效果<a href="mailto:open@hutb.edu.cn">发送到邮箱 open@hutb.edu.cn</a>进行<strong>审核发表</strong>，不直接发表，否则解除运营者权限。</li>
-</ul>
-<h3 id="自定义样式">自定义样式</h3>
+<p>为了便于手机端阅读，设置<strong>统一的样式</strong>：</p>
+<p>风格选左上角下拉菜单的<strong>微信经典</strong>。</p>
 <p>在预览页面点击“更多 -&gt; 设置 -&gt; 打开自定义样式面板”，拖到最下面的“CSS 编辑器”，输入以下内容（这里以调整标题的字体大小为例）：</p>
-<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">article-wrapper</span><span class="w"> </span><span class="nt">h2</span><span class="w"> </span><span class="p">{</span>
+<p></p><div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">article-wrapper</span><span class="w"> </span><span class="nt">h2</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">19</span><span class="kt">px</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="p">.</span><span class="nc">article-wrapper</span><span class="w"> </span><span class="nt">h3</span><span class="w"> </span><span class="p">{</span>
@@ -273,12 +233,41 @@
 <span class="w">    </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="kt">px</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>注意：正文默认字体大小 16。
-</p><div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">article-wrapper</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="kt">px</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>点击“应用”，即可在预览窗口看到改变后的字体大小。</p>
+点击“应用”，即可在预览窗口看到改变后的字体大小。
+<p>需要检查的正文内容包括：</p>
+<ul>
+<li>图片前后如果有多余的空行，则需要删除</li>
+<li>图注是否正常显示或重复显示</li>
+<li>如果公式、表格、伪代码、流程等在预览时出现不在一行的混乱情况，改用截图粘贴上去</li>
+<li>出现超过 5MB 的 gif 动图一般会上传失败的现象，请使用 ScreenToGif “编辑-&gt; 减少帧数”、“图像 -&gt; 调整大小” 来压缩</li>
+<li>Python、配置文件等代码的 <code>class</code>、<code>def</code>、<code>return</code> 等关键字后面是否出现：缺少空格、代码未正确对齐的情况，同时保持原来<strong>代码的缩进</strong></li>
+<li>模拟器表述统一使用 OpenHUTB、Carla、AirSim（注意大小写）</li>
+<li>一行中最前面的冒号<code>:</code>需要删除</li>
+<li>文中尽量包含能够跳转到公众号内部的文章、视频等，应该用公众号内的链接，实现直接点击跳转到前面发表的内容</li>
+<li>文档中的链接复制时不会出现在公众号文章中，需要贴出全部的链接</li>
+<li>文章需要包括一定图像和动图，不能全部是文字；</li>
+<li>必要的公式、核心代码、原理的说明；</li>
+<li>文字、图片等内容不能有任何 AI 的风格和痕迹</li>
+</ul>
+<p>需要检查的发表选项：</p>
+<ul>
+<li>标题要尽可能吸引人</li>
+<li>必填发表选项：<strong>作者</strong>（OpenHUTB 或 <a href="../../community/find_author/">github 用户名</a> 或真实姓名）、封面（最具代表性和吸引力）、摘要、原创声明（必须勾选）、原文链接（一般为参考的文档在线地址）</li>
+<li>选填发表选项：合集（选择放到最接近的合集中）</li>
+<li>选填内容：在文章最后填写编辑和审核（如有）</li>
+</ul>
+<p>确认检查完成后，选中除了第一行标题外的所有内容，复制到微信公众号的草稿的正文部分。</p>
+<p>发表过程：</p>
+<ul>
+<li>设置定时发表：设置为离编辑完成最近的有群发通知的一天发表，发表时间必须离当前时间超过 1 天，短于一天的定时发表必须将预览链接等效果<a href="mailto:open@hutb.edu.cn">发送到邮箱 open@hutb.edu.cn</a>进行<strong>审核发表</strong>，不直接发表，否则解除运营者权限。</li>
+</ul>
+<h3 id="其他">其他</h3>
+<p>在调整公众号文章格式的过程中，有对原文章的修改，请及时提交PR并完成在线文档的修复。</p>
+<p>一般周一到周五发表原创文章，周末两天发表两个之前发表文章所生成的贴图（这个在公众号发表后会提醒自动生成贴图），一般不需要多大的修改，注意不合适的图片（比如公式、效果不好的图删了），如果生成的贴图效果不好，就删除该贴图，不发表。考虑发表的顺序为从时间最久的地方开始选择。</p>
+<div class="admonition 注意">
+<p class="admonition-title">注意</p>
+<p>如果觉得安装 VS Code 太麻烦，可以使用<a href="https://openhutb.github.io/md2/">在线排版工具</a>。</p>
+</div>
 <h2 id="知乎"><a href="https://www.zhihu.com/people/OpenHUTB">知乎</a></h2>
 <p>风格选“知乎精选”。</p>
 <h2 id="小红书"><a href="https://creator.xiaohongshu.com/new/home">小红书</a></h2>
@@ -305,7 +294,7 @@
 </ul>
 <hr/>
 <blockquote>
-<p>本页最近一次修改：2026-12-04 · Dame-time-0034 · 提交 <a href="https://github.com/OpenHUTB/.github/commit/d6c6547"><code>d6c6547</code></a></p>
+<p>本页最近一次修改：2026-12-29 · donghaiwang · 提交 <a href="https://github.com/OpenHUTB/.github/commit/d58494b"><code>d58494b</code></a></p>
 </blockquote></div>
 </div>
 </div><footer>
