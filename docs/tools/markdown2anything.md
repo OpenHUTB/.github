@@ -103,21 +103,48 @@ GitHub 用户名：XXX
     如果觉得安装 VS Code 太麻烦，可以使用[在线排版工具](https://openhutb.github.io/md2/)。
 
 
-## [知乎](https://www.zhihu.com/people/OpenHUTB)
-
-风格选“知乎精选”。
+## 同步发布视频
 
 
-## [小红书](https://creator.xiaohongshu.com/new/home)
+### [知乎](https://www.zhihu.com/people/OpenHUTB)
+
+[视频内容](https://www.zhihu.com/upload-video)上传视频后，选择最具代表性的`封面`，填写`标题与介绍`，视频标记为`个人观点仅供参考`，选中`原创视频`，所述领域选`科学 工程`，定时发表，选视频号发表后一天的时间。
+
+文字内容风格选“知乎精选”。
+
+### [B 站](https://space.bilibili.com/479231494)
+
+点击[上传页面](https://member.bilibili.com/platform/upload/video/frame)的`上传视频`，选择`封面`，填写`标题`和`简介`，创作声明选`内容为自制：未经作者许可，禁止转载`，分区选`人工智能`，标签填`机器人仿真、开源社区`等，定时发布选视频号后一天。
+
+
+### [小红书](https://www.xiaohongshu.com/user/profile/62977010000000002102bc47)
+
+在[创作服务平台](https://creator.xiaohongshu.com/new/home)点击`发布视频笔记`，选择视频上传后，`编辑封面`选择最具代表性的图片，填写`标题`和`正文描述`，加入合适的合集，选中`原创声明`，添加组件`湖南工商大学`、引用笔记（如有），选择视频号后一天的`定时发表`。
+
+
+
 
 “写长文”->“导入链接”
 
 风格选“小红书”风格。
 
 
-## [Twitter](https://x.com/OpenHUTB)
+### [抖音](https://creator.douyin.com/creator-micro/content/upload?enter_from=dou_web)
+
+在[上传页面](https://creator.douyin.com/creator-micro/content/upload?enter_from=dou_web)上传视频，填写标题和描述，设置横封面和竖封面，自主声明为`无需添加自主声明`，添加位置标签为`湖南工商大学`，设置`关联热点`（比如搜索`无人机`），同时发布到`今日头条`，发布设置填视频号发表后一天。
+
+
+
+### [Twitter](https://x.com/OpenHUTB)
 
 风格选“Twitter风格”，预览后截图，发布到 X 平台。
+
+
+### [Youtube](https://www.youtube.com/@OpenHUTB)
+
+点击[首页](https://www.youtube.com/@OpenHUTB)右上角的`创建`，并上传视频，填写英文的标题和说明，选择缩略图，选择观众为`不，内容不是面向儿童的`，3次点击`继续`，选择`公开`，安排时间填视频号发表后一天，时区选`GTM+08:00 (香港)`，最后点击`预订`。
+
+
 
 
 ## 发表审核
