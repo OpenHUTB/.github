@@ -137,7 +137,9 @@ GitHub 用户名：XXX
 
 ### [Twitter](https://x.com/OpenHUTB)
 
-风格选“Twitter风格”，预览后截图，发布到 X 平台。
+在[首页](https://x.com/home)中点击`Post`，点击弹出框的最左边的`Add media`进行视频的上传，点击同行的`Schedule`，选择当天的晚上`22.:15`，点击`Schedule`进行预约发表。
+
+文档风格选“Twitter风格”，预览后截图，发布到 X 平台。
 
 
 ### [Youtube](https://www.youtube.com/@OpenHUTB)
