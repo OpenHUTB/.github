@@ -107,6 +107,7 @@ nav:
     - "Latex文献引用编译办法": 'paper/bib_reference_guide.md'
     - 本科毕业设计: 'paper/undergraduate.md'
     - 论文成果：AVF-BEL 视听融合: 'paper/avf.md'
+    - 神经科学原理: 'paper/principles_of_neuroscience.md'
 
 - 社区组织形式: 'community/architecture.md'
 - 提问技巧: 'community/ask_question.md'
